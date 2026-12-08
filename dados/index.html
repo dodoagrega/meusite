@@ -8,11 +8,12 @@
 <h2>Vídeos recentes</h2>
 <div id="lista">Carregando dados.json...</div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 fetch('dados.json').then(r=>r.json()).then(d=>{
   document.getElementById('lista').innerHTML = d.videos.map(v=>
-    `<article data-tipo="video" data-youtube-id="${v.youtube_id}" data-data="${v.data_publicacao}" data-categoria="${v.categoria}">
-      <h3>${v.titulo}</h3><p>${v.data_publicacao} - ${v.categoria} - ${v.formato} - ${v.views} visualizações</p>
-      <a href="${v.url}">Assistir no YouTube</a></article>`).join('');
+    `<article data-tipo="video" data-youtube-id="${esc(v.youtube_id)}" data-data="${esc(v.data_publicacao)}" data-categoria="${esc(v.categoria)}">
+      <h3>${esc(v.titulo)}</h3><p>${esc(v.data_publicacao)} - ${esc(v.categoria)} - ${esc(v.formato)} - ${esc(v.views)} visualizações</p>
+      <a href="${esc(v.url)}">Assistir no YouTube</a></article>`).join('');
 });
 </script>
 <h2>Comunidade e comentários</h2>
