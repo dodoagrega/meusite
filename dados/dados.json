@@ -1,0 +1,176 @@
+{
+  "canal": "DodoAgregaValor",
+  "channel_id": "UCcCYh42AVJNKyVK_Wjy-E3w",
+  "atualizado_em": "2026-12-08",
+  "fonte": "YouTube RSS oficial",
+  "videos": [
+    {
+      "tipo": "video",
+      "youtube_id": "hjbkuh7SfQo",
+      "titulo": "Figo a R$ 40 o quilo? Olha essa surpresa na feira!",
+      "data_publicacao": "2026-12-06",
+      "url": "https://www.youtube.com/watch?v=hjbkuh7SfQo",
+      "thumbnail": "https://i.ytimg.com/vi/hjbkuh7SfQo/hqdefault.jpg",
+      "views": 37,
+      "categoria": "FEIRA",
+      "formato": "Vídeo"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "tvktj2yYXFg",
+      "titulo": "Encontrar promoções para o fim de ano!",
+      "data_publicacao": "2026-12-03",
+      "url": "https://www.youtube.com/shorts/tvktj2yYXFg",
+      "thumbnail": "https://i.ytimg.com/vi/tvktj2yYXFg/hqdefault.jpg",
+      "views": 911,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "xYUTHFcP7FA",
+      "titulo": "Reposição da semana: Como aconteceu isso ?",
+      "data_publicacao": "2026-12-02",
+      "url": "https://www.youtube.com/shorts/xYUTHFcP7FA",
+      "thumbnail": "https://i.ytimg.com/vi/xYUTHFcP7FA/hqdefault.jpg",
+      "views": 327,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "KAKU_md1W_4",
+      "titulo": "Melhor que steak , pega a dica.",
+      "data_publicacao": "2026-12-01",
+      "url": "https://www.youtube.com/shorts/KAKU_md1W_4",
+      "thumbnail": "https://i.ytimg.com/vi/KAKU_md1W_4/hqdefault.jpg",
+      "views": 993,
+      "categoria": "COMIDA",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "yDk0IR5Df70",
+      "titulo": "Pão caseiro no fogão de lenha",
+      "data_publicacao": "2026-11-30",
+      "url": "https://www.youtube.com/shorts/yDk0IR5Df70",
+      "thumbnail": "https://i.ytimg.com/vi/yDk0IR5Df70/hqdefault.jpg",
+      "views": 1254,
+      "categoria": "COMIDA",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "CaxFETj5VIE",
+      "titulo": "Eu preciso emagrecer… mas olha essa promoção! 😂",
+      "data_publicacao": "2026-11-30",
+      "url": "https://www.youtube.com/shorts/CaxFETj5VIE",
+      "thumbnail": "https://i.ytimg.com/vi/CaxFETj5VIE/hqdefault.jpg",
+      "views": 1126,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "KNpvPuhXdUg",
+      "titulo": "Fui na Black Friday no Brasil 🇧🇷",
+      "data_publicacao": "2026-11-29",
+      "url": "https://www.youtube.com/shorts/KNpvPuhXdUg",
+      "thumbnail": "https://i.ytimg.com/vi/KNpvPuhXdUg/hqdefault.jpg",
+      "views": 430,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "AbcwVOZSYFA",
+      "titulo": "Por que um panetone custa R$ 100?",
+      "data_publicacao": "2026-11-26",
+      "url": "https://www.youtube.com/watch?v=AbcwVOZSYFA",
+      "thumbnail": "https://i.ytimg.com/vi/AbcwVOZSYFA/hqdefault.jpg",
+      "views": 18,
+      "categoria": "SUPERMERCADO",
+      "formato": "Vídeo"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "F7ZUP0zN3pg",
+      "titulo": "Você compraria ? Por R$100 PANETONE",
+      "data_publicacao": "2026-11-25",
+      "url": "https://www.youtube.com/shorts/F7ZUP0zN3pg",
+      "thumbnail": "https://i.ytimg.com/vi/F7ZUP0zN3pg/hqdefault.jpg",
+      "views": 1281,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "GCeqry93xrs",
+      "titulo": "A missão era comprar Danone… mas levei os sobrinhos ",
+      "data_publicacao": "2026-11-24",
+      "url": "https://www.youtube.com/watch?v=GCeqry93xrs",
+      "thumbnail": "https://i.ytimg.com/vi/GCeqry93xrs/hqdefault.jpg",
+      "views": 79,
+      "categoria": "SUPERMERCADO",
+      "formato": "Vídeo"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "9BSUkSPCWRs",
+      "titulo": "A melhor meia para trabalhar",
+      "data_publicacao": "2026-11-20",
+      "url": "https://www.youtube.com/shorts/9BSUkSPCWRs",
+      "thumbnail": "https://i.ytimg.com/vi/9BSUkSPCWRs/hqdefault.jpg",
+      "views": 616,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "Z4sqDuUuttw",
+      "titulo": "O que comer com café ? ☕️",
+      "data_publicacao": "2026-11-18",
+      "url": "https://www.youtube.com/shorts/Z4sqDuUuttw",
+      "thumbnail": "https://i.ytimg.com/vi/Z4sqDuUuttw/hqdefault.jpg",
+      "views": 1362,
+      "categoria": "COMIDA",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "wM81HZObpUo",
+      "titulo": "Fui degustar um produto natural… e pareceu papelão #supermercado #degustação",
+      "data_publicacao": "2026-11-18",
+      "url": "https://www.youtube.com/shorts/wM81HZObpUo",
+      "thumbnail": "https://i.ytimg.com/vi/wM81HZObpUo/hqdefault.jpg",
+      "views": 1348,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "B5iUJ27BnSg",
+      "titulo": "Bolacha , vi o preço e devolvi #supermercado",
+      "data_publicacao": "2026-11-17",
+      "url": "https://www.youtube.com/shorts/B5iUJ27BnSg",
+      "thumbnail": "https://i.ytimg.com/vi/B5iUJ27BnSg/hqdefault.jpg",
+      "views": 1125,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "trnOQ9qp2Yg",
+      "titulo": "Era só pão, mas o preço me surpreendeu",
+      "data_publicacao": "2026-11-15",
+      "url": "https://www.youtube.com/shorts/trnOQ9qp2Yg",
+      "thumbnail": "https://i.ytimg.com/vi/trnOQ9qp2Yg/hqdefault.jpg",
+      "views": 261,
+      "categoria": "COMIDA",
+      "formato": "Short"
+    }
+  ],
+  "comunidade": [],
+  "comentarios": [],
+  "observacao": "Comunidade e comentarios precisam da API do YouTube (chave gratuita) - ainda nao coletados"
+}

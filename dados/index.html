@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DodoAgregaValor - Dados</title></head>
+<body>
+<h1>DodoAgregaValor - o caçador de promoções</h1>
+<p>Site simples de dados. Cada item tem data, título, link e ID - fácil de raspar.</p>
+<p><a href="dados.json">dados.json</a> | <a href="dados.csv">dados.csv</a> (para a planilha)</p>
+<h2>Vídeos recentes</h2>
+<div id="lista">Carregando dados.json...</div>
+<script>
+fetch('dados.json').then(r=>r.json()).then(d=>{
+  document.getElementById('lista').innerHTML = d.videos.map(v=>
+    `<article data-tipo="video" data-youtube-id="${v.youtube_id}" data-data="${v.data_publicacao}" data-categoria="${v.categoria}">
+      <h3>${v.titulo}</h3><p>${v.data_publicacao} - ${v.categoria} - ${v.formato} - ${v.views} visualizações</p>
+      <a href="${v.url}">Assistir no YouTube</a></article>`).join('');
+});
+</script>
+<h2>Comunidade e comentários</h2>
+<p>Ainda não coletados. Precisam da chave gratuita da API do YouTube.</p>
+</body></html>
