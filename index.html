@@ -1,390 +1,197 @@
-<!-- meu Site===========l-->
+<!-- DodoAgregaValor - index Shorts primeiro (NÃO PUBLICADO - aguardando aprovação do Douglas, 09/12/2026) -->
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DodoAgregaValor | O caçador de promoções</title>
-
-<meta name="description" content="DodoAgregaValor, o caçador de promoções. Promoções de supermercado, feira e vida real, de forma rápida, direta e sem enrolação.">
-
-<meta name="keywords" content="
-dodoagregavalor,
-o caçador de promoções,
-promoções supermercado,
-reposição da semana,
-feira,
-compra do mês,
-dodoagrega,
-vídeos curtos">
-
-<meta property="og:title" content="DodoAgregaValor | O caçador de promoções">
-
-<meta property="og:description" content="DodoAgregaValor, o caçador de promoções. Promoções de supermercado, feira e vida real.">
-
+<title>DodoAgregaValor | Shorts do caçador de promoções</title>
+<meta name="description" content="DodoAgregaValor, o caçador de promoções. Shorts documentais dinâmicos de supermercado, feira e vida real: mensagem primeiro, preço só como prova. Vídeos curtos todos os dias, e os vídeos longos depois.">
+<meta name="keywords" content="dodoagregavalor, o caçador de promoções, shorts, promoções supermercado, reposição da semana, feira, compra do mês, vídeos curtos">
+<meta property="og:title" content="DodoAgregaValor | Shorts do caçador de promoções">
+<meta property="og:description" content="Shorts documentais dinâmicos de supermercado, feira e vida real. Mensagem primeiro, preço só como prova.">
 <meta property="og:type" content="website">
-
 <meta property="og:url" content="https://dodoagrega.com.br">
-
 <meta property="og:image" content="https://dodoagrega.com.br/img/logomini.jpeg">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="css/teste.css">
-
+<style>
+/* Shorts primeiro - grade vertical 9:16 */
+.shorts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; }
+.short-card { display:flex; flex-direction:column; text-decoration:none; color:inherit; }
+.short-thumb { position:relative; display:block; aspect-ratio:9/16; overflow:hidden; border-radius:12px; background:#111; }
+.short-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.short-badge { position:absolute; top:8px; left:8px; background:#f00; color:#fff; font-size:11px; font-weight:700; padding:3px 7px; border-radius:20px; }
+.short-cat { font-size:11px; font-weight:700; letter-spacing:.08em; margin-top:8px; opacity:.7; }
+.short-title { font-weight:700; font-size:14px; line-height:1.35; margin-top:2px; }
+.short-date { font-size:12px; opacity:.65; margin-top:2px; }
+.filter-bar { display:flex; gap:10px; margin:16px 0; flex-wrap:wrap; }
+.filter-btn { border:1px solid currentColor; background:transparent; color:inherit; padding:8px 16px; border-radius:20px; cursor:pointer; font-weight:700; }
+.filter-btn.active { background:#f00; border-color:#f00; color:#fff; }
+.longs-list { display:flex; flex-direction:column; gap:16px; }
+.long-card { display:flex; gap:16px; text-decoration:none; color:inherit; align-items:center; }
+.long-card img { width:200px; max-width:40%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; }
+.long-info { display:flex; flex-direction:column; gap:4px; }
+.long-cat { font-size:11px; font-weight:700; letter-spacing:.08em; opacity:.7; }
+.long-title { font-weight:700; }
+.long-date { font-size:12px; opacity:.65; }
+.section-note { opacity:.75; margin-top:4px; }
+</style>
 </head>
-
 <body id="topo">
-
-<!-- ========================= -->
-<!-- NAVBAR -->
-<!-- ========================= -->
-
 <header class="navbar">
-
   <div class="nav-container">
-
-    <div class="logo">
-      D<span>+</span>
-    </div>
-
+    <div class="logo">D<span>+</span></div>
     <nav class="nav-links">
-
-      <a href="#topo">
-        INÍCIO
-      </a>
-
-      <a href="#destaque">
-        DESTAQUE
-      </a>
-
+      <a href="#topo">INÍCIO</a>
+      <a href="#shorts">SHORTS</a>
+      <a href="#longos">VÍDEOS LONGOS</a>
     </nav>
-
-    <a
-      href="https://youtube.com/@dodoagregavalor"
-      target="_blank"
-      class="youtube-btn">
-
-      CANAL NO YOUTUBE
-
-    </a>
-
+    <a href="https://youtube.com/@dodoagregavalor" target="_blank" class="youtube-btn">CANAL NO YOUTUBE</a>
   </div>
-
 </header>
-
-<!-- ========================= -->
-<!-- HERO -->
-<!-- ========================= -->
-
 <section class="hero">
-
   <div class="hero-text">
-
-    <h1>
-      DODOAGREGAVALOR
-      <span>O CAÇADOR</span>
-      DE PROMOÇÕES
-    </h1>
-
-    <p>
-      Promoções de supermercado, feira e vida real,
-      de forma rápida, direta e sem enrolação.
-      Um laboratório de aprendizagem onde vou criando,
-      aperfeiçoando e evoluindo na jornada.
-    </p>
-
+    <h1>DODOAGREGAVALOR <span>O CAÇADOR</span> DE PROMOÇÕES</h1>
+    <p>Shorts documentais dinâmicos de supermercado, feira e vida real: mensagem primeiro, preço só como prova. Vídeo curto, direto e sem enrolação, todos os dias.</p>
     <div class="hero-features">
-
-      <div class="feature">
-
-        <h3>
-          🏷️ PROMOÇÃO
-        </h3>
-
-        <p>
-          O melhor preço, na hora certa.
-        </p>
-
-      </div>
-
-      <div class="feature">
-
-        <h3>
-          🛒 SUPERMERCADO
-        </h3>
-
-        <p>
-          Reposição da semana, feira e compra do mês.
-        </p>
-
-      </div>
-
-      <div class="feature">
-
-        <h3>
-          🔥 VIDA REAL
-        </h3>
-
-        <p>
-          O que eu vivo, eu gravo.
-        </p>
-
-      </div>
-
+      <div class="feature"><h3>▶️ SHORTS</h3><p>Flagra de 25 a 40 segundos, direto ao ponto.</p></div>
+      <div class="feature"><h3>🏷️ PROMOÇÃO</h3><p>O preço aparece, mas só como prova da mensagem.</p></div>
+      <div class="feature"><h3>🛒 SUPERMERCADO</h3><p>Reposição da semana, feira e compra do mês.</p></div>
     </div>
-
     <div class="hero-buttons">
-
-      <a
-        href="https://youtube.com/@dodoagregavalor"
-        target="_blank"
-        class="btn-youtube">
-
-        YOUTUBE
-
-      </a>
-
-      <a
-        href="https://instagram.com/dodoagrega"
-        target="_blank"
-        class="btn-instagram">
-
-        INSTAGRAM
-
-      </a>
-
-      <a
-        href="https://whatsapp.com/channel/0029Va905sN6WaKuszqVhh3P"
-        target="_blank"
-        class="btn-whatsapp">
-
-        WHATSAPP
-
-      </a>
-
+      <a href="https://youtube.com/@dodoagregavalor" target="_blank" class="btn-youtube">YOUTUBE</a>
+      <a href="https://instagram.com/dodoagrega" target="_blank" class="btn-instagram">INSTAGRAM</a>
+      <a href="https://whatsapp.com/channel/0029Va905sN6WaKuszqVhh3P" target="_blank" class="btn-whatsapp">WHATSAPP</a>
     </div>
-
   </div>
-
-  <div class="hero-image">
-
-    <img
-      src="img/logocentral.jpeg"
-      alt="avatar Dodoagrega">
-
-  </div>
-
+  <div class="hero-image"><img src="img/logocentral.jpeg" alt="avatar Dodoagrega"></div>
 </section>
-
-<!-- ========================= -->
-<!-- DESTAQUE -->
-<!-- ========================= -->
-
-<section
-  id="destaque"
-  class="section">
-
-  <div class="section-title">
-    ⭐ VÍDEOS EM DESTAQUE — PROMOÇÕES
+<section id="shorts" class="section">
+  <div class="section-title">▶️ SHORTS — O QUE EU POSTO TODO DIA</div>
+  <p class="section-note">Vídeos curtos do supermercado e da feira: observar, comparar, questionar e descobrir. Aperte o play no Short e veja a mensagem completa.</p>
+  <div class="filter-bar" role="group" aria-label="Filtrar vídeos">
+    <button class="filter-btn active" data-filtro="todos" type="button">Todos</button>
+    <button class="filter-btn" data-filtro="Short" type="button">Shorts</button>
+    <button class="filter-btn" data-filtro="Vídeo" type="button">Vídeos longos</button>
   </div>
-
-  <!-- Onde os vídeos serão criados -->
-  <div id="videos-container"></div>
-
+  <div class="shorts-grid" id="shorts-grid">
+      <a class="short-card" href="https://www.youtube.com/shorts/tvktj2yYXFg" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/tvktj2yYXFg/hqdefault.jpg" alt="Encontrar promoções para o fim de ano!" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Encontrar promoções para o fim de ano!</span>
+        <span class="short-date">03/12/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/xYUTHFcP7FA" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/xYUTHFcP7FA/hqdefault.jpg" alt="Reposição da semana: Como aconteceu isso ?" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Reposição da semana: Como aconteceu isso ?</span>
+        <span class="short-date">02/12/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/KAKU_md1W_4" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/KAKU_md1W_4/hqdefault.jpg" alt="Melhor que steak , pega a dica." loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">COMIDA</span>
+        <span class="short-title">Melhor que steak , pega a dica.</span>
+        <span class="short-date">01/12/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/yDk0IR5Df70" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/yDk0IR5Df70/hqdefault.jpg" alt="Pão caseiro no fogão de lenha" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">COMIDA</span>
+        <span class="short-title">Pão caseiro no fogão de lenha</span>
+        <span class="short-date">30/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/CaxFETj5VIE" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/CaxFETj5VIE/hqdefault.jpg" alt="Eu preciso emagrecer… mas olha essa promoção! 😂" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Eu preciso emagrecer… mas olha essa promoção! 😂</span>
+        <span class="short-date">30/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/KNpvPuhXdUg" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/KNpvPuhXdUg/hqdefault.jpg" alt="Fui na Black Friday no Brasil 🇧🇷" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Fui na Black Friday no Brasil 🇧🇷</span>
+        <span class="short-date">29/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/F7ZUP0zN3pg" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/F7ZUP0zN3pg/hqdefault.jpg" alt="Você compraria ? Por R$100 PANETONE" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Você compraria ? Por R$100 PANETONE</span>
+        <span class="short-date">25/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/9BSUkSPCWRs" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/9BSUkSPCWRs/hqdefault.jpg" alt="A melhor meia para trabalhar" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">A melhor meia para trabalhar</span>
+        <span class="short-date">20/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/Z4sqDuUuttw" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/Z4sqDuUuttw/hqdefault.jpg" alt="O que comer com café ? ☕️" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">COMIDA</span>
+        <span class="short-title">O que comer com café ? ☕️</span>
+        <span class="short-date">18/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/wM81HZObpUo" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/wM81HZObpUo/hqdefault.jpg" alt="Fui degustar um produto natural… e pareceu papelão #supermercado #degustação" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Fui degustar um produto natural… e pareceu papelão #supermercado #degustação</span>
+        <span class="short-date">18/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/B5iUJ27BnSg" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/B5iUJ27BnSg/hqdefault.jpg" alt="Bolacha , vi o preço e devolvi #supermercado" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">SUPERMERCADO</span>
+        <span class="short-title">Bolacha , vi o preço e devolvi #supermercado</span>
+        <span class="short-date">17/11/2026</span>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/trnOQ9qp2Yg" target="_blank" rel="noopener" data-formato="Short">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/trnOQ9qp2Yg/hqdefault.jpg" alt="Era só pão, mas o preço me surpreendeu" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-cat">COMIDA</span>
+        <span class="short-title">Era só pão, mas o preço me surpreendeu</span>
+        <span class="short-date">15/11/2026</span>
+      </a>
+  </div>
 </section>
-
+<section id="longos" class="section">
+  <div class="section-title">📺 VÍDEOS LONGOS</div>
+  <p class="section-note">Os vídeos mais longos do canal, para assistir com calma.</p>
+  <div class="longs-list" id="longs-list">
+      <a class="long-card" href="https://www.youtube.com/watch?v=hjbkuh7SfQo" target="_blank" rel="noopener" data-formato="Vídeo">
+        <img src="https://i.ytimg.com/vi/hjbkuh7SfQo/hqdefault.jpg" alt="Figo a R$ 40 o quilo? Olha essa surpresa na feira!" loading="lazy">
+        <span class="long-info"><span class="long-cat">FEIRA</span><span class="long-title">Figo a R$ 40 o quilo? Olha essa surpresa na feira!</span><span class="long-date">06/12/2026 &middot; Vídeo longo</span></span>
+      </a>
+      <a class="long-card" href="https://www.youtube.com/watch?v=AbcwVOZSYFA" target="_blank" rel="noopener" data-formato="Vídeo">
+        <img src="https://i.ytimg.com/vi/AbcwVOZSYFA/hqdefault.jpg" alt="Por que um panetone custa R$ 100?" loading="lazy">
+        <span class="long-info"><span class="long-cat">SUPERMERCADO</span><span class="long-title">Por que um panetone custa R$ 100?</span><span class="long-date">26/11/2026 &middot; Vídeo longo</span></span>
+      </a>
+      <a class="long-card" href="https://www.youtube.com/watch?v=GCeqry93xrs" target="_blank" rel="noopener" data-formato="Vídeo">
+        <img src="https://i.ytimg.com/vi/GCeqry93xrs/hqdefault.jpg" alt="A missão era comprar Danone… mas levei os sobrinhos " loading="lazy">
+        <span class="long-info"><span class="long-cat">SUPERMERCADO</span><span class="long-title">A missão era comprar Danone… mas levei os sobrinhos </span><span class="long-date">24/11/2026 &middot; Vídeo longo</span></span>
+      </a>
+  </div>
+</section>
 <script>
-
-/* ========================= */
-/* LISTA DE VÍDEOS */
-/* ========================= */
-
-const videos = [
-  {
-    categoria: "FEIRA",
-    titulo: "Figo a R$ 40 o quilo? Olha essa surpresa na feira!",
-    descricao: "Figo a R$ 40 o quilo na feira. Olha essa surpresa.",
-    youtubeId: "hjbkuh7SfQo",
-    uploadDate: "2026-12-06"
-  },
-  {
-    categoria: "SUPERMERCADO",
-    titulo: "Por que um panetone custa R$ 100?",
-    descricao: "Por que um panetone custa R$ 100? O preço no supermercado.",
-    youtubeId: "AbcwVOZSYFA",
-    uploadDate: "2026-11-26"
-  },
-  {
-    categoria: "SUPERMERCADO",
-    titulo: "A missão era comprar Danone… mas levei os sobrinhos",
-    descricao: "A missão era comprar Danone, mas levei os sobrinhos junto.",
-    youtubeId: "GCeqry93xrs",
-    uploadDate: "2026-11-24"
-  },
-  {
-    categoria: "SUPERMERCADO",
-    titulo: "Fazendo compra do mês 🇧🇷",
-    descricao: "Fazendo a compra do mês no supermercado.",
-    youtubeId: "U4H5x_3LgmI",
-    uploadDate: "2026-11-08"
-  },
-  {
-    categoria: "SUPERMERCADO",
-    titulo: "Fui comprar figo para fazer doce… mas a missão mudou 🎃",
-    descricao: "Fui comprar figo para fazer doce de figo em casa, mas a missão mudou.",
-    youtubeId: "03iITrz8OFo",
-    uploadDate: "2026-10-08"
-  },
-  {
-    categoria: "COMIDA",
-    titulo: "Já experimentou a coxinha de Costela de Paraibuna SP",
-    descricao: "Já experimentou a coxinha de costela de Paraibuna, SP?",
-    youtubeId: "e2mbB0HCWzM",
-    uploadDate: "2026-10-01"
-  },
-  {
-    categoria: "SUPERMERCADO",
-    titulo: "Fui ao supermercado no Brasil e olha o que encontrei 🇧🇷",
-    descricao: "Fui ao supermercado no Brasil e olha o que encontrei.",
-    youtubeId: "G-ZqoAesBIs",
-    uploadDate: "2026-09-08"
-  }
-];
-
-/* ========================= */
-/* SLUG */
-/* ========================= */
-
-function gerarSlug(titulo){
-  return titulo
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
-const container = document.getElementById("videos-container");
-
-/* ========================= */
-/* 🔥 ORDENAR POR DATA */
-/* ========================= */
-
-const videosOrdenados = [...videos].sort((a, b) => {
-  return new Date(b.uploadDate) - new Date(a.uploadDate);
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filtro');
+    document.querySelectorAll('.short-card').forEach(function(c){
+      c.style.display = (f === 'todos' || f === 'Short') ? '' : 'none';
+    });
+    document.getElementById('longos').style.display = (f === 'Short') ? 'none' : '';
+    document.getElementById('shorts-grid').style.display = (f === 'Vídeo') ? 'none' : '';
+  });
 });
-
-/* ========================= */
-/* 1. VÍDEO PRINCIPAL */
-/* ========================= */
-
-const destaque = videosOrdenados[0];
-
-container.innerHTML += `
-  <div class="featured">
-    <iframe
-      src="https://www.youtube.com/embed/${destaque.youtubeId}"
-      loading="lazy"
-      allowfullscreen>
-    </iframe>
-
-    <div class="featured-content">
-      <div class="featured-tag">${destaque.categoria}</div>
-      <h2>${destaque.titulo}</h2>
-      <p>${destaque.descricao}</p>
-
-      <a href="/video.html?slug=${gerarSlug(destaque.titulo)}" class="watch-btn">
-        VER DETALHES
-      </a>
-    </div>
-  </div>
-`;
-
-/* ========================= */
-/* 2. LISTA LEVE */
-/* ========================= */
-
-container.innerHTML += `<div class="video-list"></div>`;
-
-const list = document.querySelector(".video-list");
-
-videosOrdenados.slice(1).forEach(video => {
-
-  list.innerHTML += `
-    <div class="video-item">
-      <img
-        src="https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg"
-        alt="${video.titulo}"
-        loading="lazy"
-      >
-
-      <div>
-        <h3>${video.titulo}</h3>
-        <p>${video.descricao}</p>
-
-        <a href="/video.html?slug=${gerarSlug(video.titulo)}">
-          Ver vídeo →
-        </a>
-      </div>
-    </div>
-  `;
-});
-
 </script>
-
-<!-- ========================= -->
-<!-- CTA -->
-<!-- ========================= -->
-
 <section class="section">
-
   <div class="cta">
-
     <div>
-
-      <h2>
-
-        NÃO PERCA A PRÓXIMA PROMOÇÃO
-
-      </h2>
-
-      <p>
-
-        Entre no canal do WhatsApp e receba
-        as promoções e os vídeos novos.
-
-      </p>
-
+      <h2>NÃO PERCA O PRÓXIMO SHORT</h2>
+      <p>Entre no canal do WhatsApp e receba as promoções e os vídeos novos.</p>
     </div>
-
-    <a
-      href="https://whatsapp.com/channel/0029Va905sN6WaKuszqVhh3P"
-      target="_blank">
-
-      ENTRAR NO CANAL
-
-    </a>
-
+    <a href="https://whatsapp.com/channel/0029Va905sN6WaKuszqVhh3P" target="_blank">ENTRAR NO CANAL</a>
   </div>
-
 </section>
-
-<!-- ========================= -->
-<!-- FOOTER -->
-<!-- ========================= -->
-
-<footer>
-
-  © 2026 DodoAgregaValor — O caçador de promoções. Todos os direitos reservados.
-
-</footer>
-
+<footer>© 2026 DodoAgregaValor — O caçador de promoções. Todos os direitos reservados.</footer>
 </body>
 </html>
