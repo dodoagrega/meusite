@@ -10,7 +10,10 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SITE = Path("/home/hatch/workspace/goals/dodoagrega-site/index-shorts.html")
+# Local: a copia de trabalho e index-shorts.html. No repositorio, a pagina
+# publicada e index.html na raiz (BASE.parent / "index.html").
+LOCAL = Path("/home/hatch/workspace/goals/dodoagrega-site/index-shorts.html")
+SITE = LOCAL if LOCAL.exists() else BASE.parent / "index.html"
 DADOS = BASE / "dados.json"
 
 fails = []

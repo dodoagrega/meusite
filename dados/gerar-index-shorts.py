@@ -6,12 +6,14 @@ preco ou data. Titulos sao escapados (html.escape) antes de ir para o HTML.
 So reescreve os dois blocos de cards; o resto da pagina fica intacto.
 Rodar: python3 gerar-index-shorts.py
 """
-import html, json, re, sys
+import argparse, html, json, re, sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SITE = BASE.parent / "index-shorts.html"
 DADOS = BASE / "dados.json"
+# Local: a copia de trabalho e index-shorts.html. No repositorio, a pagina
+# publicada e index.html na raiz; o workflow passa --site ../index.html.
+SITE = BASE.parent / "index-shorts.html"
 
 def data_br(iso):
     a, m, d = iso.split("-")
@@ -34,11 +36,15 @@ def long_card(v):
       </a>"""
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site", default=None, help="caminho da pagina a regenerar")
+    opts = parser.parse_args()
+    site = Path(opts.site) if opts.site else SITE
     dados = json.loads(DADOS.read_text(encoding="utf-8"))
     videos = dados["videos"]
     shorts = [v for v in videos if v["formato"] == "Short"]
     longos = [v for v in videos if v["formato"] != "Short"]
-    page = SITE.read_text(encoding="utf-8")
+    page = site.read_text(encoding="utf-8")
     page, n1 = re.subn(r'(<div class="shorts-grid" id="shorts-grid">\n).*?(\n  </div>)',
                        lambda m: m.group(1) + "\n".join(short_card(v) for v in shorts) + m.group(2),
                        page, count=1, flags=re.S)
@@ -50,8 +56,8 @@ def main():
         return 1
     page = page.replace("<!-- DodoAgregaValor - index Shorts primeiro (NÃO PUBLICADO - aguardando aprovação do Douglas, 09/12/2026) -->",
                         "<!-- DodoAgregaValor - index Shorts primeiro (gerado de dados.json, ver gerar-index-shorts.py) -->")
-    SITE.write_text(page, encoding="utf-8")
-    print(f"{len(shorts)} Shorts + {len(longos)} longos escritos em index-shorts.html")
+    site.write_text(page, encoding="utf-8")
+    print(f"{len(shorts)} Shorts + {len(longos)} longos escritos em {site}")
     return 0
 
 if __name__ == "__main__":
