@@ -5,12 +5,34 @@
   "videos": [
     {
       "tipo": "video",
+      "youtube_id": "YytNPFSZ3Qk",
+      "titulo": "Ficou para  próxima",
+      "data_publicacao": "2026-12-11",
+      "url": "https://www.youtube.com/shorts/YytNPFSZ3Qk",
+      "thumbnail": "https://i.ytimg.com/vi/YytNPFSZ3Qk/hqdefault.jpg",
+      "views": 381,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "CAWHxN5D2r4",
+      "titulo": "Carne pro churrasco garantido",
+      "data_publicacao": "2026-12-11",
+      "url": "https://www.youtube.com/shorts/CAWHxN5D2r4",
+      "thumbnail": "https://i.ytimg.com/vi/CAWHxN5D2r4/hqdefault.jpg",
+      "views": 78,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
       "youtube_id": "M_Q7A8BmukA",
       "titulo": "Não fico sem",
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/M_Q7A8BmukA",
       "thumbnail": "https://i.ytimg.com/vi/M_Q7A8BmukA/hqdefault.jpg",
-      "views": 196,
+      "views": 1085,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -21,7 +43,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/sfhMkFIpsv0",
       "thumbnail": "https://i.ytimg.com/vi/sfhMkFIpsv0/hqdefault.jpg",
-      "views": 184,
+      "views": 1051,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -32,7 +54,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/watch?v=E9poJXnWDac",
       "thumbnail": "https://i.ytimg.com/vi/E9poJXnWDac/hqdefault.jpg",
-      "views": 0,
+      "views": 9,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -43,7 +65,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/ymOx9I-ItsA",
       "thumbnail": "https://i.ytimg.com/vi/ymOx9I-ItsA/hqdefault.jpg",
-      "views": 1036,
+      "views": 1252,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -54,7 +76,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/SnaJGvAi2dM",
       "thumbnail": "https://i.ytimg.com/vi/SnaJGvAi2dM/hqdefault.jpg",
-      "views": 1226,
+      "views": 1237,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -65,7 +87,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/YuzfvAJCEgA",
       "thumbnail": "https://i.ytimg.com/vi/YuzfvAJCEgA/hqdefault.jpg",
-      "views": 568,
+      "views": 695,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -76,7 +98,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/2_UvZFGUPTc",
       "thumbnail": "https://i.ytimg.com/vi/2_UvZFGUPTc/hqdefault.jpg",
-      "views": 1180,
+      "views": 1209,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -87,7 +109,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/h7gwHGPSFt4",
       "thumbnail": "https://i.ytimg.com/vi/h7gwHGPSFt4/hqdefault.jpg",
-      "views": 1063,
+      "views": 1137,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -98,7 +120,7 @@
       "data_publicacao": "2026-12-09",
       "url": "https://www.youtube.com/shorts/hQFFwrsUOKE",
       "thumbnail": "https://i.ytimg.com/vi/hQFFwrsUOKE/hqdefault.jpg",
-      "views": 1150,
+      "views": 1282,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -109,7 +131,7 @@
       "data_publicacao": "2026-12-09",
       "url": "https://www.youtube.com/shorts/y4On-GVtzwE",
       "thumbnail": "https://i.ytimg.com/vi/y4On-GVtzwE/hqdefault.jpg",
-      "views": 1129,
+      "views": 1161,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -120,7 +142,7 @@
       "data_publicacao": "2026-12-09",
       "url": "https://www.youtube.com/shorts/MKnQ2oBjbs4",
       "thumbnail": "https://i.ytimg.com/vi/MKnQ2oBjbs4/hqdefault.jpg",
-      "views": 1221,
+      "views": 1222,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -142,30 +164,8 @@
       "data_publicacao": "2026-12-03",
       "url": "https://www.youtube.com/shorts/tvktj2yYXFg",
       "thumbnail": "https://i.ytimg.com/vi/tvktj2yYXFg/hqdefault.jpg",
-      "views": 918,
+      "views": 925,
       "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "xYUTHFcP7FA",
-      "titulo": "Reposição da semana: Como aconteceu isso ?",
-      "data_publicacao": "2026-12-02",
-      "url": "https://www.youtube.com/shorts/xYUTHFcP7FA",
-      "thumbnail": "https://i.ytimg.com/vi/xYUTHFcP7FA/hqdefault.jpg",
-      "views": 335,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "KAKU_md1W_4",
-      "titulo": "Melhor que steak , pega a dica.",
-      "data_publicacao": "2026-12-01",
-      "url": "https://www.youtube.com/shorts/KAKU_md1W_4",
-      "thumbnail": "https://i.ytimg.com/vi/KAKU_md1W_4/hqdefault.jpg",
-      "views": 995,
-      "categoria": "COMIDA",
       "formato": "Short"
     }
   ],
