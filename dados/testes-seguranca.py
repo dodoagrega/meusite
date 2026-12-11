@@ -12,10 +12,19 @@ def check(name, ok, detalhe=""):
 # e falhava por palavra que nunca vai para o site. Escopo correto: so os
 # arquivos que podem ser publicados.
 files = [base / n for n in ("index.html", "dados.json", "dados.csv", "coletar.py", "atualizar-dados.yml")]
+# A pagina publicada (local index-shorts.html, repo ../index.html) tambem
+# entra no escopo: e ela que vai ao ar com as capas embutidas.
+for cand in (base.parent / "index-shorts.html", base.parent / "index.html"):
+    if cand.is_file() and cand not in files:
+        files.append(cand)
 text = ""
 for p in files:
     if p.is_file():
         text += p.read_text(encoding="utf-8", errors="ignore") + "\n"
+# REGRESSAO 2026-12-11: capas embutidas em base64 geram substrings
+# aleatorias (ex.: "cpf") que nao sao texto publicado. Data URIs saem
+# da varredura; o resto da pagina continua varrido inteiro.
+text = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:image", text)
 
 # 1. Sem segredos
 check("sem api_key/senha/token/secret", not re.search(r"(?i)(api[_-]?key|password|senha|secret|private[_-]?key|bearer|access[_-]?token)\s*[:=]", text))

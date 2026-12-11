@@ -101,6 +101,19 @@ def main():
     check("nenhum vídeo inventado na página",
           not extras, f"extras={sorted(extras)}")
 
+    # Hero: capas dos Reels no lugar da imagem central (11/12/2026)
+    check("hero sem imagem central antiga", "logocentral" not in html)
+    check("hero com grade de Reels", 'class="hero-image hero-reels"' in html)
+    for url in ("instagram.com/reel/DgzmUHdzUWS",
+                "instagram.com/reel/DgzoSpHTu2j",
+                "instagram.com/reel/DgztwORziTe",
+                "instagram.com/dodoagrega/"):
+        check(f"hero liga para {url}", url in html)
+    check("capas embutidas, sem hotlink do CDN do Instagram",
+          html.count("data:image/jpeg;base64,") == 4
+          and "cdninstagram" not in html)
+    check("capas com alt text", html.count('alt="Capa do Reel') == 4)
+
     print()
     if fails:
         print(f"{len(fails)} teste(s) falhou(ram): {fails}")
