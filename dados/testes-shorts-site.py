@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Teste de regressão — site Shorts primeiro (método Akita).
+Regra: a página mostra os Shorts antes dos vídeos longos, sem inventar
+vídeo, preço ou data. Fonte da verdade: ecossistema/dados.json (RSS).
+Rodar: python3 testes-shorts-site.py
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+SITE = Path("/home/hatch/workspace/goals/dodoagrega-site/index-shorts.html")
+DADOS = BASE / "dados.json"
+
+fails = []
+
+
+def check(name, ok, detail=""):
+    print(("PASS" if ok else "FAIL"), "-", name, ("| " + detail if detail else ""))
+    if not ok:
+        fails.append(name)
+
+
+def main():
+    dados = json.loads(DADOS.read_text(encoding="utf-8"))
+    videos = dados["videos"]
+    shorts = [v for v in videos if v["formato"] == "Short"]
+    longos = [v for v in videos if v["formato"] == "Vídeo"]
+    html = SITE.read_text(encoding="utf-8")
+
+    check("dados.json tem 15 vídeos", len(videos) == 15, f"total={len(videos)}")
+    check("dados.json tem 13 Shorts", len(shorts) == 13, f"shorts={len(shorts)}")
+    check("dados.json tem 2 longos", len(longos) == 2, f"longos={len(longos)}")
+
+    # Seções existem e Shorts vem antes de Longos no arquivo
+    pos_shorts = html.find('id="shorts"')
+    pos_longos = html.find('id="longos"')
+    check("seção SHORTS existe", pos_shorts > 0)
+    check("seção VÍDEOS LONGOS existe", pos_longos > 0)
+    check("seção SHORTS aparece antes de VÍDEOS LONGOS",
+          0 < pos_shorts < pos_longos)
+
+    # Recorta cada seção pelo marcador da próxima seção / fim
+    shorts_html = html[pos_shorts:pos_longos]
+    longos_html = html[pos_longos:]
+
+    # Todos os Shorts do dados.json estão na seção de Shorts
+    faltando = [v["youtube_id"] for v in shorts
+                if v["youtube_id"] not in shorts_html]
+    check("todos os 13 Shorts estão na seção de Shorts",
+          not faltando, f"faltando={faltando}")
+
+    # Nenhum vídeo longo está na seção de Shorts
+    vazados = [v["youtube_id"] for v in longos
+               if v["youtube_id"] in shorts_html]
+    check("nenhum vídeo longo está na seção de Shorts",
+          not vazados, f"vazados={vazados}")
+
+    # Todos os longos estão na seção de longos
+    faltando_longos = [v["youtube_id"] for v in longos
+                       if v["youtube_id"] not in longos_html]
+    check("todos os 2 longos estão na seção de longos",
+          not faltando_longos, f"faltando={faltando_longos}")
+
+    # Links: cada card aponta para a URL do YouTube do dados.json
+    links_errados = [v["youtube_id"] for v in videos
+                     if v["url"] not in html]
+    check("todos os 15 cards ligam para a URL do YouTube do dados.json",
+          not links_errados, f"sem link={links_errados}")
+
+    # Links do canal / redes corretos, sem o handle antigo @dodoagrega sozinho
+    check("link do YouTube é @dodoagregavalor",
+          "youtube.com/@dodoagregavalor" in html)
+    check("link do Instagram é @dodoagrega",
+          "instagram.com/dodoagrega" in html)
+    check("link do WhatsApp mantido",
+          "whatsapp.com/channel/0029Va905sN6WaKuszqVhh3P" in html)
+    check("sem link para o handle antigo @dodoagrega no YouTube",
+          "youtube.com/@dodoagrega\"" not in html
+          and "youtube.com/@dodoagrega " not in html)
+
+    # Filtro Shorts / Longos presente
+    check("filtro Todos / Shorts / Vídeos longos presente",
+          all(t in html for t in ('data-filtro="todos"',
+                                   'data-filtro="Short"',
+                                   'data-filtro="Vídeo"')))
+
+    # Hero com o foco novo
+    check("hero fala de Shorts e de mensagem primeiro",
+          "Shorts documentais" in html and "mensagem primeiro" in html
+          and "preço só como prova" in html)
+
+    # Nenhum youtube_id na página que não esteja no dados.json
+    ids_pagina = set(re.findall(r"(?:vi/|shorts/|watch\?v=)([A-Za-z0-9_-]{11})", html))
+    ids_dados = {v["youtube_id"] for v in videos}
+    extras = ids_pagina - ids_dados
+    check("nenhum vídeo inventado na página",
+          not extras, f"extras={sorted(extras)}")
+
+    print()
+    if fails:
+        print(f"{len(fails)} teste(s) falhou(ram): {fails}")
+        return 1
+    print("Todos os testes passaram.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

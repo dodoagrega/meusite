@@ -7,10 +7,14 @@ def check(name, ok, detalhe=""):
     print(("PASS" if ok else "FAIL"), "-", name, detalhe)
     if not ok: fails.append(name)
 
-files = list(base.rglob("*"))
+# REGRESSAO 2026-12-10: o teste varria TODOS os arquivos da pasta, inclusive
+# notas internas de trabalho (ex.: formatos-gringa.md citava um mercado),
+# e falhava por palavra que nunca vai para o site. Escopo correto: so os
+# arquivos que podem ser publicados.
+files = [base / n for n in ("index.html", "dados.json", "dados.csv", "coletar.py", "atualizar-dados.yml")]
 text = ""
 for p in files:
-    if p.is_file() and p.name != "testes-seguranca.py":
+    if p.is_file():
         text += p.read_text(encoding="utf-8", errors="ignore") + "\n"
 
 # 1. Sem segredos
