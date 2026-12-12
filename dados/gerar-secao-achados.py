@@ -77,7 +77,6 @@ a.achado-img:hover img, a.achado-img:focus img { transform:scale(1.04); }
 .achado-preco { font-weight:900; font-size:34px; line-height:1.05; color:#2ee06f; }
 .achado-preco small { display:block; font-size:13px; font-weight:700; opacity:.8; color:inherit; }
 .achado-txt { font-size:14px; line-height:1.4; opacity:.85; }
-.achado-chamada { display:block; text-align:center; font-weight:900; font-size:19px; letter-spacing:.02em; padding:9px 10px; border-radius:12px; background:#0a7d2c; color:#fff; margin-top:6px; }
 .achado-btn { display:inline-block; text-align:center; font-weight:900; font-size:16px; padding:12px 14px; border-radius:20px; background:#0a7d2c; color:#fff; text-decoration:none; margin-top:4px; }
 .achado-btn.off { background:transparent; border:1px solid currentColor; color:inherit; opacity:.6; pointer-events:none; }
 .achados-aviso { font-size:13px; opacity:.75; margin-top:12px; }"""
@@ -179,11 +178,9 @@ def card(a):
     if a["url"]:
         imagem = (f'<a class="achado-img" href="{a["url"]}" target="_blank" '
                   f'rel="noopener sponsored" aria-label="Ver {nome} no Mercado Livre #publi">{miolo}</a>')
-        chamada = '<span class="achado-chamada">COMPRE SEM SAIR DE CASA</span>'
         botao = (f'<a class="achado-btn" href="{a["url"]}" target="_blank" '
                  f'rel="noopener sponsored">{html.escape(a["botao"])}</a>')
     else:
-        chamada = ""
         imagem = f'<span class="achado-img">{miolo}</span>'
         botao = (f'<span class="achado-btn off" aria-disabled="true">'
                  f'{html.escape(a["botao"])}</span>') if a["botao"] else ""
@@ -194,7 +191,6 @@ def card(a):
         <span class="achado-preco">{html.escape(a["preco"])}<small>{sub}</small></span>
         <span class="achado-txt">{html.escape(a["visto"])}</span>
         <span class="achado-txt">{html.escape(a["online"])}</span>
-        {chamada}
         {botao}
       </article>"""
 

@@ -72,10 +72,14 @@ def main():
           "ganho" not in bloco.lower() and "%" not in bloco)
     check("alicate com preco online e data",
           "Mundial 522 Classic" in bloco and "R$ 21,90" in bloco)
-    check("chamada compre sem sair de casa nos 2 cards com link",
-          bloco.count('class="achado-chamada">COMPRE SEM SAIR DE CASA') == 2)
-    check("botao de compra com #publi nos 2 cards",
-          bloco.count("Compre sem sair de casa #publi") == 2)
+    # Regressao 12/12/2026: dois botoes verdes mesmo texto, um sem
+    # funcao (faixa HTML .achado-chamada acima do botao real). So um
+    # botao clicavel por card; a faixa fica so dentro da capa.
+    check("sem faixa HTML duplicada sem funcao",
+          "achado-chamada" not in bloco and "achado-chamada" not in html)
+    check("um botao de compra com #publi por card",
+          bloco.count("Compre sem sair de casa #publi") == 2
+          and bloco.count('class="achado-btn"') == 2)
     check("sem botao desativado", "Link em breve" not in bloco)
     check("sem hotlink de CDN na secao",
           not re.search(r'src="https?://', bloco))
@@ -83,7 +87,7 @@ def main():
           bloco.count("data:image/jpeg;base64,") == 2)
     css = re.search(r"/\* Achados com link: cards de afiliado \*/(.*?)\.achados-aviso", html, re.S)
     css = css.group(1) if css else ""
-    check("chamada e botao verdes, sem vermelho dominante",
+    check("botao verde, sem vermelho dominante",
           css.count("background:#0a7d2c") >= 2 and "#c00" not in css
           and "ff2a1a" not in css.lower())
     check("menu tem ACHADOS", 'href="#achados"' in html)
