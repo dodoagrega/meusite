@@ -4,6 +4,12 @@
 Regras (12/12/2026): preco do video e registro com data; aviso
 #publi/afiliado visivel (CONAR); so link de afiliado real gerado por
 Douglas, nada de link inventado; card sem link nao tem botao de compra.
+Feedback dele no mesmo dia (regressao): preco em destaque grande (capa
+com placa + .achado-preco), imagem do card clicavel para o mesmo link
+do botao, capa mesclando rosto do video com foto do produto e NUNCA
+mostrar os ganhos dele (sem "ganhos"/percentual na secao). Feedback
+seguinte: secao so com produtos mais baratos online (2 cards, sem o
+card "nao ta no preco") e verde no lugar do vermelho dominante.
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -40,27 +46,46 @@ def main():
     check("preco online pode mudar", "pode mudar" in bloco)
 
     for nome, preco in [("Cortador de unha Unhex", "R$ 15,90"),
-                        ("Alicate de cutícula", "R$ 35,59"),
-                        ("Pinça", "R$ 47,99")]:
+                        ("Alicate de cutícula", "R$ 35,59")]:
         check(f"card {nome} com preco e data",
               nome in bloco and preco in bloco and "12/12/2026" in bloco)
     check("veredito ta no preco", "Tá no preço" in bloco)
-    check("veredito nao ta no preco (pinca)", "Não tá no preço" in bloco)
+    check("sem card nao ta no preco", "Não tá no preço" not in bloco and "Pinça" not in bloco)
+    check("so 2 cards", bloco.count('class="achado-card"') == 2)
 
     # So os links de afiliado reais gerados por Douglas; nenhum outro
     # href de compra inventado.
     hrefs = re.findall(r'href="([^"]+)"', bloco)
-    check("so os links reais (cortador e alicate)",
-          hrefs == ["https://meli.la/22ZLQy3", "https://meli.la/2ZSY3KW"],
+    check("so os links reais, imagem + botao (cortador e alicate)",
+          hrefs == ["https://meli.la/22ZLQy3", "https://meli.la/22ZLQy3",
+                    "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW"],
           f"hrefs={hrefs}")
     check("links com rel sponsored",
-          bloco.count('rel="noopener sponsored"') == 2)
+          bloco.count('rel="noopener sponsored"') == 4)
+    check("imagem clicavel nos 2 cards com link",
+          len(re.findall(r'<a class="achado-img" href="https://meli\.la/', bloco)) == 2)
+    check("preco em destaque nos 2 cards",
+          bloco.count('class="achado-preco"') == 2
+          and "R$ 23,90" in bloco and "R$ 21,90" in bloco)
+    check("CSS do preco grande", ".achado-preco" in html and "font-size:34px" in html)
+    check("sem ganhos/percentual dele na secao",
+          "ganho" not in bloco.lower() and "%" not in bloco)
     check("alicate com preco online e data",
           "Mundial 522 Classic" in bloco and "R$ 21,90" in bloco)
+    check("chamada compre sem sair de casa nos 2 cards com link",
+          bloco.count('class="achado-chamada">COMPRE SEM SAIR DE CASA') == 2)
+    check("botao de compra com #publi nos 2 cards",
+          bloco.count("Compre sem sair de casa #publi") == 2)
     check("sem botao desativado", "Link em breve" not in bloco)
     check("sem hotlink de CDN na secao",
           not re.search(r'src="https?://', bloco))
-    check("imagem embutida local (data URI)", "data:image/jpeg;base64," in bloco)
+    check("2 capas embutidas locais (data URI)",
+          bloco.count("data:image/jpeg;base64,") == 2)
+    css = re.search(r"/\* Achados com link: cards de afiliado \*/(.*?)\.achados-aviso", html, re.S)
+    css = css.group(1) if css else ""
+    check("chamada e botao verdes, sem vermelho dominante",
+          css.count("background:#0a7d2c") >= 2 and "#c00" not in css
+          and "ff2a1a" not in css.lower())
     check("menu tem ACHADOS", 'href="#achados"' in html)
     check("bloco fora dos blocos do gerador de Shorts",
           html.find("ACHADOS:INICIO") > html.find('id="longos"'))
