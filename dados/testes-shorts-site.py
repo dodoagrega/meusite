@@ -107,10 +107,11 @@ def main():
     for url in ("instagram.com/reel/DgzmUHdzUWS",
                 "instagram.com/reel/DgzoSpHTu2j",
                 "instagram.com/reel/DgztwORziTe",
-                "instagram.com/dodoagrega/"):
+                "instagram.com/reel/Dgz2pneT4TX"):
         check(f"hero liga para {url}", url in html)
+    # >= 4: hero (4 capas) + secao Achados com imagem local embutida (12/12/2026)
     check("capas embutidas, sem hotlink do CDN do Instagram",
-          html.count("data:image/jpeg;base64,") == 4
+          html.count("data:image/jpeg;base64,") >= 4
           and "cdninstagram" not in html)
     check("capas com alt text", html.count('alt="Capa do Reel') == 4)
 
