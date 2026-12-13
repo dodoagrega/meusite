@@ -553,3 +553,17 @@ footer{
   font-weight:700;
   text-decoration:none;
 }
+
+/* MOBILE-FIX 13/12/2026: titulo e menu nao cabiam em ~390px */
+html,body{max-width:100%;overflow-x:clip;}
+img,svg,iframe,video{max-width:100%;}
+.nav-container{flex-wrap:wrap;}
+.nav-links{flex-wrap:wrap;justify-content:center;}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);}
+.hero>*{min-width:0;}
+.hero h1{font-size:clamp(2.3rem,10.5vw,6rem);overflow-wrap:break-word;}
+.feature{min-width:min(180px,100%);}
+@media(max-width:700px){
+  .nav-links{gap:10px 14px;font-size:.95rem;}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,3.7rem);}
+}
