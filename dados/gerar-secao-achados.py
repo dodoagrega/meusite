@@ -91,8 +91,6 @@ CSS = """/* Achados com link: cards de afiliado */
 a.achado-img { cursor:pointer; }
 a.achado-img:hover img, a.achado-img:focus img { transform:scale(1.04); }
 .achado-img img { transition:transform .2s ease; }
-.achado-veredito { position:absolute; top:8px; left:8px; color:#fff; font-size:12px; font-weight:700; padding:4px 9px; border-radius:20px; }
-.achado-veredito.ok { background:#0a7d2c; }
 .achado-nome { font-weight:900; font-size:17px; margin-top:4px; }
 .achado-preco { font-weight:900; font-size:34px; line-height:1.05; color:#2ee06f; }
 .achado-preco small { display:block; font-size:13px; font-weight:700; opacity:.8; color:inherit; }
@@ -278,14 +276,14 @@ def etiqueta_svg(a):
 
 def card(a):
     nome = html.escape(a["nome"])
-    veredito = html.escape(a["veredito"])
-    cls = "ok" if a["ok"] else "nao"
+    # Sem selo "Ta no preco" sobreposto a capa: tampava o titulo
+    # "DODOAGREGA..." (13/12/2026). Veredito fica no titulo da secao.
     img = capa(a)
     alt = html.escape(f"Dodoagrega achou uma opção melhor: {a['nome']} por "
                       f"{a['preco']} online, etiqueta do vídeo ao lado, "
                       f"selo {a['tag_local'].lower()} perto da etiqueta e selo Mercado Livre sobre o produto")
     miolo = (f'<img src="{img}" alt="{alt}" loading="lazy" width="{LARGURA}" '
-             f'height="{ALTURA}"><span class="achado-veredito {cls}">{veredito}</span>')
+             f'height="{ALTURA}">')
     if a["url"]:
         imagem = (f'<a class="achado-img" href="{a["url"]}" target="_blank" '
                   f'rel="noopener sponsored" aria-label="Ver {nome} no Mercado Livre #publi">{miolo}</a>')

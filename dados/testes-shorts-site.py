@@ -137,6 +137,31 @@ def main():
           "minmax(min(160px,100%),1fr)" in html
           and "minmax(min(220px,100%),1fr)" in html)
 
+    # Regressão 13/12/2026 (print do site inteiro): a regra .hero em
+    # 2 colunas sem media query anulava o empilhamento mobile — título
+    # quebrando no meio das palavras, capas de Reels espremidas,
+    # botões sociais estreitos. Hero empilha até 1100px.
+    check("mobile: hero empilha (1 coluna até 1100px)",
+          "@media (max-width:1100px)" in html
+          and ".hero { grid-template-columns:minmax(0,1fr); }" in html)
+    check("mobile: hero sem 2 colunas forçadas fora de media query",
+          "grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)" not in html)
+    check("mobile: título hero não quebra no meio da palavra",
+          ".hero h1 { font-size:clamp(2.3rem,10.5vw,6rem); overflow-wrap:normal; }" in html)
+    check("mobile: botões sociais alinhados em largura total",
+          ".hero-buttons a { flex:1 1 0; text-align:center;" in html)
+    # Capas de Shorts cortadas nas laterais: hqdefault é paisagem.
+    # Capa vertical oar2 com fallback e object-fit:contain (inteira).
+    check("shorts: capa vertical oar2 em todos os cards",
+          html.count("/oar2.jpg") == len(shorts) and len(shorts) > 0)
+    check("shorts: fallback hqdefault se oar2 não existir",
+          html.count("onerror=") >= len(shorts))
+    check("shorts: capa inteira sem crop (object-fit:contain)",
+          ".short-thumb img { width:100%; height:100%; object-fit:contain;" in html)
+    # Selo "Tá no preço" sobreposto tampava o título da capa dos Achados.
+    check("achados: sem selo sobreposto à capa",
+          "achado-veredito" not in html)
+
     print()
     if fails:
         print(f"{len(fails)} teste(s) falhou(ram): {fails}")

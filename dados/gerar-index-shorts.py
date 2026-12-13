@@ -21,8 +21,12 @@ def data_br(iso):
 
 def short_card(v):
     t = html.escape(v["titulo"], quote=True)
+    # Capa vertical do Short (oar2, 9:16): hqdefault e paisagem e o
+    # object-fit cortava o texto das laterais da capa (13/12/2026).
+    # onerror volta para hqdefault se o oar2 nao existir.
+    capa = v["thumbnail"].replace("hqdefault.jpg", "oar2.jpg")
     return f"""      <a class="short-card" href="{v['url']}" target="_blank" rel="noopener" data-formato="Short">
-        <span class="short-thumb"><img src="{v['thumbnail']}" alt="{t}" loading="lazy"><span class="short-badge">SHORT</span></span>
+        <span class="short-thumb"><img src="{capa}" onerror="this.onerror=null;this.src='{v['thumbnail']}'" alt="{t}" loading="lazy"><span class="short-badge">SHORT</span></span>
         <span class="short-cat">{html.escape(v['categoria'])}</span>
         <span class="short-title">{t}</span>
         <span class="short-date">{data_br(v['data_publicacao'])}</span>
