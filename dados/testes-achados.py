@@ -22,6 +22,9 @@ tarde: terceiro card, kit Herbissimo confirmado no navegador
 drogaria, foto do pote sem placas vizinhas, prova no leitor).
 Feedback 13/12/2026 a tarde: preco da unidade claro dos dois lados
 na miniatura (placa comparativa dividida loja x Mercado Livre).
+Feedback seguinte dele: fotos do Herbissimo trocadas -- um pote na
+prateleira da drogaria (nao a tela do leitor) e kit com 12 no
+Mercado Livre, quantidade visivel na miniatura.
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -101,14 +104,15 @@ def main():
     check("capas com titulo novo e prova no alt",
           bloco.count("Dodoagrega achou uma opção melhor") == 3
           and bloco.count("etiqueta do vídeo") == 2
-          and "leitor da drogaria no vídeo" in bloco
+          and "um pote na prateleira da drogaria, preço provado no leitor do vídeo" in bloco
           and "SUMIU MEU" not in bloco and "PREÇO A CONFIRMAR" not in bloco
           and "1qgWtmy" not in bloco)
     check("selos local perto da prova e Mercado Livre no alt",
           "selo na drogaria perto da etiqueta" in bloco
           and "selo no supermercado perto da etiqueta" in bloco
-          and "selo na drogaria perto do leitor" in bloco
-          and bloco.count("selo Mercado Livre sobre o produto") == 3)
+          and "selo na drogaria perto da prateleira" in bloco
+          and bloco.count("selo Mercado Livre sobre o produto") == 2
+          and "selo Mercado Livre sobre o kit com 12 potes" in bloco)
     check("3 capas embutidas locais (data URI)",
           bloco.count("data:image/jpeg;base64,") == 3)
     check("herbissimo kit confirmado com frete e clique extra sinalizado",
@@ -147,10 +151,35 @@ def main():
         # caixa verde do Mercado Livre a direita, unidade grande.
         check("placa comparativa dividida loja x online nas 3 capas",
               all(caixas_ok), f"caixas={caixas_ok}")
+        # Regressao 13/12/2026 (pedido do Douglas): fotos do
+        # Herbissimo -- esquerda um pote na prateleira (sem a tela
+        # azul do leitor) e direita o kit com 12 (grade 3x4 de potes
+        # verdes: verde presente nas 4 fileiras da imagem online).
+        capa_h = BASE.parent / "captacao" / "achados" / "capa-achado-herbissimo.jpg"
+        pxh = Image.open(capa_h).convert("RGB")
+        azul_leitor = sum(
+            1 for y in range(200, 460) for x in range(24, 305)
+            if (p := pxh.getpixel((x, y)))[2] > 150 and p[2] > p[0] + 50)
+        fileiras_verdes = []
+        for faixa_y in range(4):
+            y0 = 215 + faixa_y * 62
+            fileiras_verdes.append(sum(
+                1 for y in range(y0, y0 + 55) for x in range(340, 545)
+                if (p := pxh.getpixel((x, y)))[1] > 70
+                and p[1] > p[0] + 25 and p[1] > p[2] + 15))
+        check("herbissimo: um pote na prateleira, sem tela do leitor",
+              azul_leitor < 2000, f"azul_leitor={azul_leitor}px")
+        check("herbissimo: kit 12 visivel nas 4 fileiras online",
+              all(v > 800 for v in fileiras_verdes),
+              f"verde_por_fileira={fileiras_verdes}")
     except ImportError:
         check("texto da placa com margem da borda inferior", False,
               "Pillow indisponivel para conferir a capa")
         check("placa comparativa dividida loja x online nas 3 capas", False,
+              "Pillow indisponivel para conferir a capa")
+        check("herbissimo: um pote na prateleira, sem tela do leitor", False,
+              "Pillow indisponivel para conferir a capa")
+        check("herbissimo: kit 12 visivel nas 4 fileiras online", False,
               "Pillow indisponivel para conferir a capa")
     check("preco da unidade dos dois lados no alt das capas",
           "na drogaria R$ 15,90 cada um, Mercado Livre R$ 23,90 conjunto mãos + pés" in bloco

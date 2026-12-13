@@ -27,6 +27,10 @@ video sem placas vizinhas, prova no leitor da drogaria). Feedback
 13/12/2026 a tarde: na miniatura nao ficava claro o preco da unidade
 dos dois lados; placa da capa virou comparativa dividida, unidade
 grande na loja e no Mercado Livre, detalhe do kit/conjunto menor.
+Feedback seguinte dele: trocar as fotos do Herbissimo -- um pote so
+na prateleira da drogaria (nao a tela do leitor) e o kit com 12 do
+Mercado Livre (composicao honesta 3x4 do pote do video, selo KIT 12),
+para a miniatura mostrar a quantidade dos dois lados.
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -94,14 +98,15 @@ ACHADOS = [
     {"slug": "herbissimo", "nome": "Herbíssimo Tradicional — kit com 12",
      "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
                 ("OPÇÃO MELHOR", "#ffe600")],
-     "frame": "frame-leitor-herbissimo.jpg", "frame_recorte": (0, 150, 720, 830),
-     "tag_local": "NA DROGARIA", "prova": "leitor da drogaria no vídeo",
-     "prova_curta": "o leitor",
+     "frame": "frame-pote-herbissimo.jpg", "frame_recorte": (170, 320, 660, 820),
+     "tag_local": "NA DROGARIA",
+     "prova": "um pote na prateleira da drogaria, preço provado no leitor do vídeo",
+     "prova_curta": "a prateleira", "produto_desc": "kit com 12 potes",
      "preco": "R$ 67,26", "preco_sub": "kit 12 · R$ 5,61 por pote",
      "capa_loja": ("NA DROGARIA", "R$ 8,99", "por pote"),
      "capa_online": ("MERCADO LIVRE", "R$ 5,61", "por pote · kit R$ 67,26"),
-     "print": None, "produto": "produto-herbissimo.jpg",
-     "recorte": (0, 0, 780, 690), "data": "13/12/2026",
+     "print": None, "produto": "produto-herbissimo.jpg", "kit_qtd": 12,
+     "recorte": (20, 30, 760, 680), "data": "13/12/2026",
      "visto": "Na drogaria paguei R$ 8,99 em um pote (13/12/2026). Levei dois: R$ 17,98.",
      "veredito": "Tá no preço", "ok": True,
      "online": "Online: Kit 12 Herbíssimo Tradicional Pote 55g, R$ 67,26 no Mercado Livre, frete grátis (visto em 13/12/2026; o preço pode mudar). Sai R$ 5,61 por pote. O link abre meu perfil com o kit em destaque; toque em Ir para produto.",
@@ -157,6 +162,39 @@ def tag(draw, x, y, texto, fundo, cor_texto, ancora="esquerda"):
               fill=cor_texto, anchor="ma")
 
 
+def composicao_kit(pote, qtd):
+    """Kit honesto: grade 3x4 do pote do video + selo KIT 12.
+
+    Feedback 13/12/2026: um potinho so no lado do Mercado Livre nao
+    mostrava que o anuncio e kit com 12. Sem foto do anuncio acessivel,
+    repete o pote real do video em grade, com faixa livre no topo
+    (tag MERCADO LIVRE) e selo KIT 12 embaixo, sem cobrir pote nenhum.
+    """
+    cols = 3
+    rows = (qtd + cols - 1) // cols
+    cell_w, cell_h, faixa = 240, 210, 120
+    kit = Image.new("RGB", (cols * cell_w, faixa + rows * cell_h + faixa),
+                    (245, 245, 240))
+    pote_cell = pote.resize((cell_w - 8, cell_h - 8))
+    for i in range(qtd):
+        x = (i % cols) * cell_w + 4
+        y = faixa + (i // cols) * cell_h + 4
+        kit.paste(pote_cell, (x, y))
+    draw = ImageDraw.Draw(kit)
+    texto_kit = f"KIT {qtd}"
+    f = fonte(80)
+    largura = int(draw.textlength(texto_kit, font=f)) + 64
+    # Selo a direita: a seta verde da capa aponta da esquerda e nao
+    # pode tampar o KIT 12 (conferencia visual 13/12/2026).
+    x0 = kit.width - largura - 18
+    y0 = kit.height - faixa + 12
+    draw.rounded_rectangle([x0, y0, x0 + largura, y0 + faixa - 28], 40,
+                           fill=(255, 230, 0), outline=(0, 0, 0), width=6)
+    draw.text((x0 + largura // 2, y0 + 8), texto_kit, font=f,
+              fill=(17, 17, 17), anchor="ma")
+    return kit
+
+
 def capa(a):
     """Capa do card: frame da etiqueta + produto + placa de preco."""
     W, H = LARGURA, ALTURA
@@ -203,6 +241,8 @@ def capa(a):
         prod = Image.open(CAPAS_DIR / a["produto"]).convert("RGB") if a.get("produto") \
             else Image.open(USER_FILES / a["print"]).convert("RGB")
         prod = prod.crop(a["recorte"])
+        if a.get("kit_qtd"):
+            prod = composicao_kit(prod, a["kit_qtd"])
         prod.thumbnail((238, img_h))
         px, py = W - prod.width - 14, img_y + img_h - prod.height
         sombra = Image.new("RGBA", (prod.width + 16, prod.height + 16), (0, 0, 0, 0))
@@ -332,7 +372,7 @@ def card(a):
                       f"{a['capa_loja'][0].lower()} {a['capa_loja'][1]} {a['capa_loja'][2]}, "
                       f"Mercado Livre {a['capa_online'][1]} {a['capa_online'][2]}, "
                       f"{a.get('prova', 'etiqueta do vídeo')} ao lado, "
-                      f"selo {a['tag_local'].lower()} perto d{a.get('prova_curta', 'a etiqueta')} e selo Mercado Livre sobre o produto")
+                      f"selo {a['tag_local'].lower()} perto d{a.get('prova_curta', 'a etiqueta')} e selo Mercado Livre sobre o {a.get('produto_desc', 'produto')}")
     miolo = (f'<img src="{img}" alt="{alt}" loading="lazy" width="{LARGURA}" '
              f'height="{ALTURA}">')
     if a["url"]:
