@@ -94,8 +94,14 @@ def main():
           "Shorts documentais" in html and "mensagem primeiro" in html
           and "preço só como prova" in html)
 
-    # Nenhum youtube_id na página que não esteja no dados.json
-    ids_pagina = set(re.findall(r"(?:vi/|shorts/|watch\?v=)([A-Za-z0-9_-]{11})", html))
+    # Nenhum youtube_id na página que não esteja no dados.json.
+    # Regressão 12/12/2026: o base64 das capas novas dos Achados gerou
+    # "vi/OK5KAS8xCX4" dentro do data URI e derrubou este teste (mesma
+    # classe do bug "cpf" no teste de segurança). Remover data URIs
+    # antes de varrer; o resto da página continua varrido inteiro.
+    html_sem_data_uri = re.sub(r"data:image/[^\"']+", "", html)
+    ids_pagina = set(re.findall(r"(?:vi/|shorts/|watch\?v=)([A-Za-z0-9_-]{11})",
+                                html_sem_data_uri))
     ids_dados = {v["youtube_id"] for v in videos}
     extras = ids_pagina - ids_dados
     check("nenhum vídeo inventado na página",

@@ -10,6 +10,11 @@ do botao, capa mesclando rosto do video com foto do produto e NUNCA
 mostrar os ganhos dele (sem "ganhos"/percentual na secao). Feedback
 seguinte: secao so com produtos mais baratos online (2 cards, sem o
 card "nao ta no preco") e verde no lugar do vermelho dominante.
+Feedback 22h56 do mesmo dia: capa sem rosto grande, com frame da
+etiqueta do video e titulo "Dodoagrega achou uma opcao melhor"
+(refletido no alt das 2 capas). Feedback 23h01 do mesmo dia: tags
+"na drogaria"/"no supermercado" e "nosso achado Mercado Livre"
+nas capas (refletidas no alt).
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -83,6 +88,14 @@ def main():
     check("sem botao desativado", "Link em breve" not in bloco)
     check("sem hotlink de CDN na secao",
           not re.search(r'src="https?://', bloco))
+    check("capas com titulo novo e etiqueta no alt",
+          bloco.count("Dodoagrega achou uma opção melhor") == 2
+          and bloco.count("etiqueta do vídeo") == 2
+          and "SUMIU MEU" not in bloco)
+    check("selos local perto da etiqueta e Mercado Livre no alt",
+          "selo na drogaria perto da etiqueta" in bloco
+          and "selo no supermercado perto da etiqueta" in bloco
+          and bloco.count("selo Mercado Livre sobre o produto") == 2)
     check("2 capas embutidas locais (data URI)",
           bloco.count("data:image/jpeg;base64,") == 2)
     css = re.search(r"/\* Achados com link: cards de afiliado \*/(.*?)\.achados-aviso", html, re.S)

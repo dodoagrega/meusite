@@ -4,13 +4,22 @@
 Estrategia aprovada por Douglas (12/12/2026): produto provado no video,
 preco que ele viu com data, veredito "ta no preco?" e botao de afiliado
 quando houver link. Feedback dele no mesmo dia: preco discreto demais,
-falta gatilho para clicar na imagem; capa melhor mesclando a capa do
-video (rosto dele, estilo campeao: texto grande amarelo/vermelho, uma
-ideia, amarelo/verde) com a foto do produto que ele mandou. Feedback
+falta gatilho para clicar na imagem; capa mesclando a capa do video
+com a foto do produto que ele mandou. Feedback dele as 22h56 do
+mesmo dia: trocar a imagem dele (rosto grande) por frame do video que
+mostra a etiqueta do produto, titulo "Dodoagrega achou uma opcao
+melhor" (estilo campeao: texto grande amarelo/verde, uma ideia). Feedback
 seguinte dele: secao so com produtos mais baratos online (sem card
-"nao ta no preco") e verde no lugar do vermelho dominante
+"nao ta no preco") e verde no lugar do vermelho dominante.
+Feedback 23h01 do mesmo dia: tag sobre a imagem da etiqueta
+("NA DROGARIA"/"NO SUPERMERCADO") e tag do produto online.
+Correcao 23h05 dele: posicao errada -- selos pequenos sobrepostos
+no canto de cada imagem, tag do local perto da area da etiqueta e
+"MERCADO LIVRE" (de onde e) sobre a foto do produto, sem tampar
+o preco da etiqueta nem o produto.
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
-propria: rosto da capa do Reel + produto recortado do print dele (so o
+propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
++ produto recortado do print dele (so o
 produto, sem preco/ganhos da tela do app -- REGRA: nunca mostrar os
 ganhos dele), preco online em placa grande com seta, imagem clicavel
 para o mesmo link do botao e preco em destaque no HTML. Sem clickbait:
@@ -33,7 +42,6 @@ except ImportError:
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent / "index-shorts.html"
-ROSTO = BASE.parent / "captacao" / "reel-cortador" / "capa-base.jpg"
 CAPAS_DIR = BASE.parent / "captacao" / "achados"
 USER_FILES = BASE.parents[2] / "user" / "files"
 FONTE = "/usr/share/fonts/truetype/noto/NotoSans-Black.ttf"
@@ -44,7 +52,10 @@ LARGURA, ALTURA, QUALIDADE = 560, 747, 72  # 3:4, corte da grade
 # produto dentro do print que ele mandou (sem preco/ganhos da tela).
 ACHADOS = [
     {"slug": "cortador", "nome": "Cortador de unha Unhex",
-     "titulo": [("SUMIU MEU", "#ffe600"), ("CORTADOR?", "#2ee06f")],
+     "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
+                ("OPÇÃO MELHOR", "#ffe600")],
+     "frame": "frame-etiqueta-cortador.jpg", "frame_recorte": (110, 0, 720, 610),
+     "tag_local": "NA DROGARIA",
      "preco": "R$ 23,90", "preco_sub": "conjunto mãos + pés",
      "print": "4AC85740-C137-4D03-B7A4-F331FCC91594-photo-42298BEE-9EDD-49F2-B583-A7F55B792E2A.jpg",
      "recorte": (8, 28, 592, 572),
@@ -53,7 +64,10 @@ ACHADOS = [
      "online": "Online: conjunto Unhex For Men, mãos + pés, R$ 23,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
      "url": "https://meli.la/22ZLQy3", "botao": "Compre sem sair de casa #publi"},
     {"slug": "alicate", "nome": "Alicate de cutícula",
-     "titulo": [("ALICATE", "#ffe600"), ("MUNDIAL 522", "#2ee06f")],
+     "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
+                ("OPÇÃO MELHOR", "#ffe600")],
+     "frame": "frame-etiqueta-alicate.jpg", "frame_recorte": (50, 400, 710, 1060),
+     "tag_local": "NO SUPERMERCADO",
      "preco": "R$ 21,90", "preco_sub": "no mercado: R$ 35,59",
      "print": "14B7C3A0-4320-40AB-886C-144603E8C2BB-photo-4F57933E-EEDF-41CE-AA78-D5111DC642F8.jpg",
      "recorte": (345, 0, 838, 1012),
@@ -87,44 +101,58 @@ def fonte(tamanho):
 
 
 def texto_ajustado(draw, texto, largura_max, tamanho):
-    while tamanho > 20 and draw.textlength(texto, font=fonte(tamanho)) > largura_max:
-        tamanho -= 4
+    while tamanho > 12 and draw.textlength(texto, font=fonte(tamanho)) > largura_max:
+        tamanho -= 2
     return fonte(tamanho)
 
 
+def tag(draw, x, y, texto, fundo, cor_texto, ancora="esquerda"):
+    """Selo pequeno sobreposto no canto da imagem (feedback 23h05)."""
+    f = fonte(21)
+    largura = int(draw.textlength(texto, font=f)) + 28
+    if ancora == "direita":
+        x -= largura
+    draw.rounded_rectangle([x, y, x + largura, y + 36], 18,
+                           fill=fundo, outline=(0, 0, 0), width=4)
+    draw.text((x + largura // 2, y + 6), texto, font=f,
+              fill=cor_texto, anchor="ma")
+
+
 def capa(a):
-    """Capa do card: rosto da capa do video + produto + placa de preco."""
+    """Capa do card: frame da etiqueta + produto + placa de preco."""
     W, H = LARGURA, ALTURA
-    rosto = Image.open(ROSTO).convert("RGB")
-    # Fundo: rosto ampliado e escurecido (clima da capa do Reel).
-    fundo = rosto.resize((W, int(W * rosto.height / rosto.width)))
+    frame = Image.open(CAPAS_DIR / a["frame"]).convert("RGB")
+    # Fundo: frame da etiqueta ampliado e escurecido.
+    fundo = frame.resize((W, int(W * frame.height / frame.width)))
     fundo = fundo.crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(6))
     fundo = Image.blend(fundo, Image.new("RGB", (W, H), (10, 10, 10)), 0.45)
     im = fundo
     draw = ImageDraw.Draw(im, "RGBA")
 
-    # Titulo campeao: uma ideia, amarelo/vermelho, contorno preto.
-    y = 18
+    # Titulo campeao: uma ideia, amarelo/verde, contorno preto.
+    y = 12
     for linha, cor in a["titulo"]:
-        f = texto_ajustado(draw, linha, W - 36, 74)
+        f = texto_ajustado(draw, linha, W - 36, 52)
         draw.text((W // 2, y), linha, font=f, fill=cor, anchor="ma",
                   stroke_width=7, stroke_fill=(0, 0, 0))
         y += int(f.size * 1.08)
 
-    # Rosto dele a esquerda, produto a direita (mescla capa + produto).
-    rosto_card = rosto.crop((0, 120, rosto.width, 1250)).resize((300, 314))
-    mascara = Image.new("L", rosto_card.size, 0)
+    img_y, img_h = y + 8, 314
+
+    # Frame da etiqueta a esquerda, produto a direita.
+    frame_card = frame.crop(a["frame_recorte"]).resize((300, img_h))
+    mascara = Image.new("L", frame_card.size, 0)
     ImageDraw.Draw(mascara).rounded_rectangle(
-        [0, 0, rosto_card.width, rosto_card.height], 28, fill=255)
-    im.paste(rosto_card, (14, y + 8), mascara)
-    draw.rounded_rectangle([14, y + 8, 314, y + 322], 28,
+        [0, 0, frame_card.width, frame_card.height], 28, fill=255)
+    im.paste(frame_card, (14, img_y), mascara)
+    draw.rounded_rectangle([14, img_y, 314, img_y + img_h], 28,
                            outline=(255, 230, 0), width=5)
 
     if a["print"]:
         prod = Image.open(USER_FILES / a["print"]).convert("RGB")
         prod = prod.crop(a["recorte"])
-        prod.thumbnail((238, 330))
-        px, py = W - prod.width - 14, y + 330 - prod.height
+        prod.thumbnail((238, img_h))
+        px, py = W - prod.width - 14, img_y + img_h - prod.height
         sombra = Image.new("RGBA", (prod.width + 16, prod.height + 16), (0, 0, 0, 0))
         ImageDraw.Draw(sombra).rounded_rectangle(
             [8, 8, prod.width + 8, prod.height + 8], 22, fill=(0, 0, 0, 170))
@@ -135,10 +163,18 @@ def capa(a):
         draw.rounded_rectangle([px, py, px + prod.width, py + prod.height], 20,
                                outline=(255, 255, 255), width=5)
         # Seta verde apontando a prova (o produto), por cima das bordas.
-        draw.polygon([(286, y + 262), (px + 34, y + 262), (px + 34, y + 236),
-                      (px + 84, y + 282), (px + 34, y + 328), (px + 34, y + 302),
-                      (286, y + 302)], fill=(10, 180, 70),
+        ay = img_y + img_h - 68
+        draw.polygon([(286, ay), (px + 34, ay), (px + 34, ay - 26),
+                      (px + 84, ay + 20), (px + 34, ay + 66), (px + 34, ay + 40),
+                      (286, ay + 40)], fill=(10, 180, 70),
                      outline=(0, 0, 0), width=4)
+        # Selos sobrepostos (feedback 23h05): local perto da etiqueta
+        # (canto inferior esquerdo do frame, sem tampar o preco) e
+        # de onde e o produto online, sobre a foto dele.
+        tag(draw, 22, img_y + img_h - 46, a["tag_local"],
+            (255, 230, 0), (17, 17, 17))
+        tag(draw, W - 22, py + 8, "MERCADO LIVRE",
+            (10, 125, 44), (255, 255, 255), ancora="direita")
 
     # Chamada de compra (feedback 12/12/2026): so cards com link.
     if a["url"]:
@@ -172,7 +208,9 @@ def card(a):
     veredito = html.escape(a["veredito"])
     cls = "ok" if a["ok"] else "nao"
     img = capa(a)
-    alt = html.escape(f"{a['nome']} por {a['preco']} — capa da missão cortador de unha")
+    alt = html.escape(f"Dodoagrega achou uma opção melhor: {a['nome']} por "
+                      f"{a['preco']} online, etiqueta do vídeo ao lado, "
+                      f"selo {a['tag_local'].lower()} perto da etiqueta e selo Mercado Livre sobre o produto")
     miolo = (f'<img src="{img}" alt="{alt}" loading="lazy" width="{LARGURA}" '
              f'height="{ALTURA}"><span class="achado-veredito {cls}">{veredito}</span>')
     if a["url"]:
