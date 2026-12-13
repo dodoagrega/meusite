@@ -30,7 +30,10 @@ grande na loja e no Mercado Livre, detalhe do kit/conjunto menor.
 Feedback seguinte dele: trocar as fotos do Herbissimo -- um pote so
 na prateleira da drogaria (nao a tela do leitor) e o kit com 12 do
 Mercado Livre (composicao honesta 3x4 do pote do video, selo KIT 12),
-para a miniatura mostrar a quantidade dos dois lados.
+para a miniatura mostrar a quantidade dos dois lados. Feedback seguinte
+dele: a ordem estava errada -- Achados sempre do mais recente para o
+mais antigo (Herbissimo 13/12 primeiro; entre os de 12/12, ordem
+relativa atual preservada).
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -46,6 +49,7 @@ sobrevive a regeneracao diaria. Imagens locais embutidas como data URI
 Rodar: python3 gerar-secao-achados.py [--site caminho]
 """
 import argparse, base64, html, io, re, sys
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -74,7 +78,7 @@ ACHADOS = [
      "capa_loja": ("NA DROGARIA", "R$ 15,90", "cada um"),
      "capa_online": ("MERCADO LIVRE", "R$ 23,90", "conjunto mãos + pés"),
      "print": "4AC85740-C137-4D03-B7A4-F331FCC91594-photo-42298BEE-9EDD-49F2-B583-A7F55B792E2A.jpg",
-     "recorte": (8, 28, 592, 572),
+     "recorte": (8, 28, 592, 572), "data": "12/12/2026",
      "visto": "Na drogaria paguei R$ 15,90 em um (12/12/2026). Levei dois.",
      "veredito": "Tá no preço", "ok": True,
      "online": "Online: conjunto Unhex For Men, mãos + pés, R$ 23,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
@@ -89,7 +93,7 @@ ACHADOS = [
      "capa_loja": ("NO SUPERMERCADO", "R$ 35,59", "cada um"),
      "capa_online": ("MERCADO LIVRE", "R$ 21,90", "cada um"),
      "print": "14B7C3A0-4320-40AB-886C-144603E8C2BB-photo-4F57933E-EEDF-41CE-AA78-D5111DC642F8.jpg",
-     "recorte": (345, 0, 838, 1012),
+     "recorte": (345, 0, 838, 1012), "data": "12/12/2026",
      "visto": "No supermercado estava R$ 35,59 (12/12/2026).",
      "veredito": "Tá no preço", "ok": True,
      "online": "Online: Alicate para Cutículas Mundial 522 Classic Profissional, R$ 21,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
@@ -398,7 +402,12 @@ def card(a):
 
 
 def bloco():
-    cards = "\n".join(card(a) for a in ACHADOS)
+    # Regra 13/12/2026: mais recente primeiro. Ordenacao estavel:
+    # mesma data mantem a ordem relativa atual da lista.
+    ordenados = sorted(ACHADOS,
+                       key=lambda a: datetime.strptime(a["data"], "%d/%m/%Y"),
+                       reverse=True)
+    cards = "\n".join(card(a) for a in ordenados)
     return f"""<!-- ACHADOS:INICIO (gerado por gerar-secao-achados.py, nao editar a mao) -->
 <section id="achados" class="section">
   <h2 class="section-title">🛒 ACHADOS COM LINK — TÁ NO PREÇO?</h2>

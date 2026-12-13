@@ -24,7 +24,9 @@ Feedback 13/12/2026 a tarde: preco da unidade claro dos dois lados
 na miniatura (placa comparativa dividida loja x Mercado Livre).
 Feedback seguinte dele: fotos do Herbissimo trocadas -- um pote na
 prateleira da drogaria (nao a tela do leitor) e kit com 12 no
-Mercado Livre, quantidade visivel na miniatura.
+Mercado Livre, quantidade visivel na miniatura. Feedback seguinte
+dele: ordem errada -- Achados sempre do mais recente para o mais
+antigo (Herbissimo 13/12 primeiro, depois os de 12/12).
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -68,14 +70,23 @@ def main():
     check("veredito ta no preco no titulo da secao", "TÁ NO PREÇO?" in bloco)
     check("sem card nao ta no preco", "Não tá no preço" not in bloco and "Pinça" not in bloco)
     check("so 3 cards", bloco.count('class="achado-card"') == 3)
+    # Regressao 13/12/2026 (Douglas): ordem errada -- mais recente
+    # primeiro. Herbissimo (13/12) antes de cortador e alicate (12/12,
+    # ordem relativa atual preservada entre os antigos).
+    pos_nomes = [bloco.find(n) for n in
+                 ("Herbíssimo Tradicional", "Cortador de unha Unhex",
+                  "Alicate de cutícula")]
+    check("ordem mais recente primeiro (herbissimo, cortador, alicate)",
+          all(p >= 0 for p in pos_nomes) and pos_nomes == sorted(pos_nomes),
+          f"posicoes={pos_nomes}")
 
     # So os links de afiliado reais gerados por Douglas; nenhum outro
     # href de compra inventado.
     hrefs = re.findall(r'href="([^"]+)"', bloco)
-    check("so os links reais, imagem + botao (cortador, alicate e herbissimo)",
-          hrefs == ["https://meli.la/22ZLQy3", "https://meli.la/22ZLQy3",
-                    "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW",
-                    "https://meli.la/2jTTf7S", "https://meli.la/2jTTf7S"],
+    check("so os links reais, imagem + botao (herbissimo, cortador e alicate)",
+          hrefs == ["https://meli.la/2jTTf7S", "https://meli.la/2jTTf7S",
+                    "https://meli.la/22ZLQy3", "https://meli.la/22ZLQy3",
+                    "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW"],
           f"hrefs={hrefs}")
     check("links com rel sponsored",
           bloco.count('rel="noopener sponsored"') == 6)
@@ -221,19 +232,19 @@ def main():
     svgs = re.findall(r'<svg class="achado-etiqueta".*?</svg>', bloco, re.S)
     check("etiqueta SVG de vantagem nos 3 cards", len(svgs) == 3,
           f"svgs={len(svgs)}")
-    check("etiqueta cortador loja x online x a menos",
-          len(svgs) == 3 and "2 NA DROGARIA" in svgs[0]
-          and "R$ 31,80" in svgs[0] and "KIT MERCADO LIVRE" in svgs[0]
-          and "R$ 23,90" in svgs[0] and "R$ 7,90 A MENOS" in svgs[0])
-    check("etiqueta alicate loja x online x a menos",
-          len(svgs) == 3 and "NO SUPERMERCADO" in svgs[1]
-          and "R$ 35,59" in svgs[1] and "MERCADO LIVRE" in svgs[1]
-          and "R$ 21,90" in svgs[1] and "R$ 13,69 A MENOS" in svgs[1])
     check("etiqueta herbissimo drogaria x kit x a menos por pote",
-          len(svgs) == 3 and "NA DROGARIA" in svgs[2]
-          and "R$ 8,99/POTE" in svgs[2] and "KIT 12" in svgs[2]
-          and "R$ 67,26" in svgs[2] and "R$ 5,61/POTE" in svgs[2]
-          and "R$ 3,38 A MENOS POR POTE" in svgs[2])
+          len(svgs) == 3 and "NA DROGARIA" in svgs[0]
+          and "R$ 8,99/POTE" in svgs[0] and "KIT 12" in svgs[0]
+          and "R$ 67,26" in svgs[0] and "R$ 5,61/POTE" in svgs[0]
+          and "R$ 3,38 A MENOS POR POTE" in svgs[0])
+    check("etiqueta cortador loja x online x a menos",
+          len(svgs) == 3 and "2 NA DROGARIA" in svgs[1]
+          and "R$ 31,80" in svgs[1] and "KIT MERCADO LIVRE" in svgs[1]
+          and "R$ 23,90" in svgs[1] and "R$ 7,90 A MENOS" in svgs[1])
+    check("etiqueta alicate loja x online x a menos",
+          len(svgs) == 3 and "NO SUPERMERCADO" in svgs[2]
+          and "R$ 35,59" in svgs[2] and "MERCADO LIVRE" in svgs[2]
+          and "R$ 21,90" in svgs[2] and "R$ 13,69 A MENOS" in svgs[2])
     check("etiqueta sem referencia externa",
           all("<image" not in s and "href" not in s
               and not re.search(r'(?:src|url\()\s*["\']?https?://', s)
