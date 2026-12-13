@@ -309,7 +309,7 @@ def bloco():
     cards = "\n".join(card(a) for a in ACHADOS)
     return f"""<!-- ACHADOS:INICIO (gerado por gerar-secao-achados.py, nao editar a mao) -->
 <section id="achados" class="section">
-  <div class="section-title">🛒 ACHADOS COM LINK — TÁ NO PREÇO?</div>
+  <h2 class="section-title">🛒 ACHADOS COM LINK — TÁ NO PREÇO?</h2>
   <p class="section-note">Produto que eu provei na missão, com o preço que eu vi e a data. Para quem não quer ir ao mercado, deixo o link online. #publi</p>
   <div class="achados-grid">
 {cards}
