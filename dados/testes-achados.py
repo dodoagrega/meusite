@@ -14,7 +14,9 @@ Feedback 22h56 do mesmo dia: capa sem rosto grande, com frame da
 etiqueta do video e titulo "Dodoagrega achou uma opcao melhor"
 (refletido no alt das 2 capas). Feedback 23h01 do mesmo dia: tags
 "na drogaria"/"no supermercado" e "nosso achado Mercado Livre"
-nas capas (refletidas no alt).
+nas capas (refletidas no alt). Feedback 13/12/2026 dele: etiqueta
+animada SVG de vantagem em faixa propria acima da capa, loja x
+online e quanto sai a menos, sem referencia externa.
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -103,6 +105,82 @@ def main():
     check("botao verde, sem vermelho dominante",
           css.count("background:#0a7d2c") >= 2 and "#c00" not in css
           and "ff2a1a" not in css.lower())
+    # Regressao 13/12/2026 (print do Douglas): "conjunto maos + pes"
+    # encostava/cortava na borda inferior da placa amarela da capa.
+    # O texto da placa precisa terminar com margem antes da borda
+    # (placa: y 569..725 na capa 560x747; borda inferior em 720..725).
+    try:
+        from PIL import Image
+        margens = []
+        for slug in ("cortador", "alicate"):
+            capa = BASE.parent / "captacao" / "achados" / f"capa-achado-{slug}.jpg"
+            px = Image.open(capa).convert("RGB")
+            linhas_texto = [
+                y for y in range(580, 720)
+                if sum(1 for x in range(60, 500)
+                       if sum(px.getpixel((x, y))) < 150) > 5]
+            margens.append(720 - max(linhas_texto) if linhas_texto else 0)
+        check("texto da placa com margem da borda inferior",
+              all(m >= 14 for m in margens), f"margens={margens}px")
+    except ImportError:
+        check("texto da placa com margem da borda inferior", False,
+              "Pillow indisponivel para conferir a capa")
+    # Regressao 13/12/2026 (print do Douglas): o titulo "OPCAO MELHOR"
+    # ficava sobreposto a borda superior do frame da etiqueta. Mede nos
+    # pixels: topo do frame = primeira linha com a borda amarela quase
+    # continua (x 14..314); fim do titulo = ultima linha acima dela com
+    # amarelo do texto (>3 px). Respiro minimo de 12 px entre os dois.
+    try:
+        from PIL import Image
+        respiros = []
+        for slug in ("cortador", "alicate"):
+            capa = BASE.parent / "captacao" / "achados" / f"capa-achado-{slug}.jpg"
+            px = Image.open(capa).convert("RGB")
+
+            def amarelo(p):
+                return p[0] > 180 and p[1] > 170 and p[2] < 110
+
+            topo = next(
+                (y for y in range(120, 300)
+                 if sum(1 for x in range(14, 315)
+                        if amarelo(px.getpixel((x, y)))) > 250), None)
+            fim_titulo = max(
+                (y for y in range(100, topo or 100)
+                 if sum(1 for x in range(40, 521)
+                        if amarelo(px.getpixel((x, y)))) > 3), default=None)
+            respiros.append(topo - fim_titulo - 1
+                            if topo is not None and fim_titulo is not None else 0)
+        check("titulo com respiro do frame da etiqueta",
+              all(r >= 12 for r in respiros), f"respiros={respiros}px")
+    except ImportError:
+        check("titulo com respiro do frame da etiqueta", False,
+              "Pillow indisponivel para conferir a capa")
+    # Regressao 13/12/2026: etiqueta animada de vantagem (SVG inline)
+    # em faixa propria acima da capa de cada card, sem sobrepor a capa
+    # e sem referencia externa; valores loja/online/a menos honestos.
+    svgs = re.findall(r'<svg class="achado-etiqueta".*?</svg>', bloco, re.S)
+    check("etiqueta SVG de vantagem nos 2 cards", len(svgs) == 2,
+          f"svgs={len(svgs)}")
+    check("etiqueta cortador loja x online x a menos",
+          len(svgs) == 2 and "2 NA DROGARIA" in svgs[0]
+          and "R$ 31,80" in svgs[0] and "KIT MERCADO LIVRE" in svgs[0]
+          and "R$ 23,90" in svgs[0] and "R$ 7,90 A MENOS" in svgs[0])
+    check("etiqueta alicate loja x online x a menos",
+          len(svgs) == 2 and "NO SUPERMERCADO" in svgs[1]
+          and "R$ 35,59" in svgs[1] and "MERCADO LIVRE" in svgs[1]
+          and "R$ 21,90" in svgs[1] and "R$ 13,69 A MENOS" in svgs[1])
+    check("etiqueta sem referencia externa",
+          all("<image" not in s and "href" not in s
+              and not re.search(r'(?:src|url\()\s*["\']?https?://', s)
+              for s in svgs))
+    pos_etiqueta = [m.start() for m in re.finditer(r'class="achado-etiqueta"', bloco)]
+    pos_imagem = [m.start() for m in re.finditer(r'class="achado-img"', bloco)]
+    check("etiqueta em faixa propria acima da capa",
+          len(pos_etiqueta) == 2 and len(pos_imagem) == 2
+          and all(e < i for e, i in zip(pos_etiqueta, pos_imagem)))
+    check("animacao da etiqueta no CSS com reduced-motion",
+          "@keyframes etq-destaque-online" in html
+          and "prefers-reduced-motion" in html)
     check("menu tem ACHADOS", 'href="#achados"' in html)
     check("bloco fora dos blocos do gerador de Shorts",
           html.find("ACHADOS:INICIO") > html.find('id="longos"'))

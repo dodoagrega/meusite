@@ -16,7 +16,11 @@ Feedback 23h01 do mesmo dia: tag sobre a imagem da etiqueta
 Correcao 23h05 dele: posicao errada -- selos pequenos sobrepostos
 no canto de cada imagem, tag do local perto da area da etiqueta e
 "MERCADO LIVRE" (de onde e) sobre a foto do produto, sem tampar
-o preco da etiqueta nem o produto.
+o preco da etiqueta nem o produto. Feedback 13/12/2026 dele: etiqueta
+animada em SVG unico (camadas em <g>, texto editavel em <text>, sem
+imagem externa) em faixa propria acima da capa, mostrando a vantagem
+de comprar online (loja x Mercado Livre, quanto sai a menos), sem
+sobrepor titulo/etiqueta/produto/placa de preco.
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -62,6 +66,7 @@ ACHADOS = [
      "visto": "Na drogaria paguei R$ 15,90 em um (12/12/2026). Levei dois.",
      "veredito": "Tá no preço", "ok": True,
      "online": "Online: conjunto Unhex For Men, mãos + pés, R$ 23,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
+     "etiqueta": ("2 NA DROGARIA", "R$ 31,80", "KIT MERCADO LIVRE", "R$ 7,90 A MENOS"),
      "url": "https://meli.la/22ZLQy3", "botao": "Compre sem sair de casa #publi"},
     {"slug": "alicate", "nome": "Alicate de cutícula",
      "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
@@ -74,6 +79,7 @@ ACHADOS = [
      "visto": "No supermercado estava R$ 35,59 (12/12/2026).",
      "veredito": "Tá no preço", "ok": True,
      "online": "Online: Alicate para Cutículas Mundial 522 Classic Profissional, R$ 21,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
+     "etiqueta": ("NO SUPERMERCADO", "R$ 35,59", "MERCADO LIVRE", "R$ 13,69 A MENOS"),
      "url": "https://meli.la/2ZSY3KW", "botao": "Compre sem sair de casa #publi"},
 ]
 
@@ -93,6 +99,14 @@ a.achado-img:hover img, a.achado-img:focus img { transform:scale(1.04); }
 .achado-txt { font-size:14px; line-height:1.4; opacity:.85; }
 .achado-btn { display:inline-block; text-align:center; font-weight:900; font-size:16px; padding:12px 14px; border-radius:20px; background:#0a7d2c; color:#fff; text-decoration:none; margin-top:4px; }
 .achado-btn.off { background:transparent; border:1px solid currentColor; color:inherit; opacity:.6; pointer-events:none; }
+.achado-etiqueta { display:block; width:100%; height:auto; }
+.achado-etiqueta .etq-loja { animation:etq-destaque-loja 4s ease-in-out infinite; }
+.achado-etiqueta .etq-online { transform-origin:515px 95px; animation:etq-destaque-online 4s ease-in-out infinite; }
+.achado-etiqueta .etq-seta { animation:etq-desliza 4s ease-in-out infinite; }
+@keyframes etq-destaque-loja { 0%,42% { opacity:1; } 55%,92% { opacity:.55; } 100% { opacity:1; } }
+@keyframes etq-destaque-online { 0%,42% { opacity:.65; transform:scale(1); } 55%,92% { opacity:1; transform:scale(1.03); } 100% { opacity:.65; transform:scale(1); } }
+@keyframes etq-desliza { 0%,42% { transform:translateX(0); } 55%,92% { transform:translateX(10px); } 100% { transform:translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .achado-etiqueta .etq-loja, .achado-etiqueta .etq-online, .achado-etiqueta .etq-seta { animation:none; opacity:1; } }
 .achados-aviso { font-size:13px; opacity:.75; margin-top:12px; }"""
 
 
@@ -130,14 +144,26 @@ def capa(a):
     draw = ImageDraw.Draw(im, "RGBA")
 
     # Titulo campeao: uma ideia, amarelo/verde, contorno preto.
-    y = 12
+    # Regressao 13/12/2026 (print do Douglas): "OPCAO MELHOR" ficava
+    # sobreposto a borda superior do frame da etiqueta -- a cedilha e o
+    # contorno descem alem do passo nominal das linhas. Titulo um pouco
+    # mais compacto e imagens posicionadas pela caixa REAL do texto
+    # (textbbox com contorno), com respiro visivel antes do frame.
+    y = 6
+    titulo_fim = y
     for linha, cor in a["titulo"]:
-        f = texto_ajustado(draw, linha, W - 36, 52)
+        f = texto_ajustado(draw, linha, W - 36, 50)
+        caixa = draw.textbbox((W // 2, y), linha, font=f, anchor="ma",
+                              stroke_width=7)
         draw.text((W // 2, y), linha, font=f, fill=cor, anchor="ma",
                   stroke_width=7, stroke_fill=(0, 0, 0))
-        y += int(f.size * 1.08)
+        titulo_fim = max(titulo_fim, caixa[3])
+        y += int(f.size * 1.04)
 
-    img_y, img_h = y + 8, 314
+    # Respiro titulo -> imagens; base das imagens fixa logo acima da
+    # faixa "COMPRE SEM SAIR DE CASA" (H - 240), sem sobrepor nada.
+    img_y = int(titulo_fim) + 18
+    img_h = (H - 245) - img_y
 
     # Frame da etiqueta a esquerda, produto a direita.
     frame_card = frame.crop(a["frame_recorte"]).resize((300, img_h))
@@ -185,22 +211,69 @@ def capa(a):
                   fill=(255, 255, 255), anchor="ma")
 
     # Placa de preco grande embaixo (o gatilho do clique).
-    placa_y = H - 178
+    # Regressao 13/12/2026 (print do Douglas): o preco_sub encostava na
+    # borda inferior da placa e cortava a leitura. Preco + sub agora sao
+    # um bloco centrado pela caixa real do texto, com margem em cima e
+    # embaixo dentro da placa.
+    placa_y, placa_fim = H - 178, H - 22
     cor_placa = (255, 230, 0)
     cor_texto = (17, 17, 17)
-    draw.rounded_rectangle([22, placa_y, W - 22, H - 22], 30,
+    draw.rounded_rectangle([22, placa_y, W - 22, placa_fim], 30,
                            fill=cor_placa, outline=(0, 0, 0), width=6)
-    f_preco = texto_ajustado(draw, a["preco"], W - 90, 88)
-    draw.text((W // 2, placa_y + 8), a["preco"], font=f_preco,
+    f_preco = texto_ajustado(draw, a["preco"], W - 90, 80)
+    f_sub = texto_ajustado(draw, a["preco_sub"], W - 110, 27)
+    caixa_preco = draw.textbbox((0, 0), a["preco"], font=f_preco, anchor="ma")
+    caixa_sub = draw.textbbox((0, 0), a["preco_sub"], font=f_sub, anchor="ma")
+    alt_preco = caixa_preco[3] - caixa_preco[1]
+    alt_sub = caixa_sub[3] - caixa_sub[1]
+    respiro = 4
+    bloco_alt = alt_preco + respiro + alt_sub
+    topo = placa_y + (placa_fim - placa_y - bloco_alt) // 2
+    draw.text((W // 2, topo - caixa_preco[1]), a["preco"], font=f_preco,
               fill=cor_texto, anchor="ma")
-    draw.text((W // 2, H - 58), a["preco_sub"], font=fonte(29),
-              fill=cor_texto, anchor="ma")
+    draw.text((W // 2, topo + alt_preco + respiro - caixa_sub[1]),
+              a["preco_sub"], font=f_sub, fill=cor_texto, anchor="ma")
 
     CAPAS_DIR.mkdir(parents=True, exist_ok=True)
     im.save(CAPAS_DIR / f"capa-achado-{a['slug']}.jpg", "JPEG", quality=88)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=QUALIDADE, optimize=True, progressive=True)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def etiqueta_svg(a):
+    """Etiqueta animada de vantagem (SVG inline, faixa propria).
+
+    Feedback 13/12/2026: mostrar a vantagem de comprar online --
+    preco da loja x preco online e quanto sai a menos. Camadas em
+    <g> nomeadas, texto editavel em <text>, animacao no CSS da secao
+    (.achado-etiqueta), zero referencia externa, sem ganhos dele.
+    Valores honestos de 12/12/2026; preco online pode mudar (texto
+    do card). Fica acima da capa, sem sobrepor nada dela.
+    """
+    loja_rotulo, loja_preco, online_rotulo, vantagem = (
+        html.escape(v) for v in a["etiqueta"])
+    preco_online = html.escape(a["preco"])
+    rotulo = html.escape(f"{a['etiqueta'][0].capitalize()} {a['etiqueta'][1]}. "
+                         f"{a['etiqueta'][2].capitalize()} {a['preco']}, "
+                         f"{a['etiqueta'][3].lower()}.")
+    fonte_svg = "Arial, Helvetica, sans-serif"
+    return f"""<svg class="achado-etiqueta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="{rotulo}">
+          <g class="etq-loja">
+            <rect x="8" y="18" width="292" height="154" rx="20" fill="#1c1c1c" stroke="#ffd400" stroke-width="5"/>
+            <text x="154" y="66" text-anchor="middle" font-family="{fonte_svg}" font-size="24" font-weight="900" fill="#ffd400">{loja_rotulo}</text>
+            <text x="154" y="128" text-anchor="middle" font-family="{fonte_svg}" font-size="50" font-weight="900" fill="#ffffff">{loja_preco}</text>
+          </g>
+          <g class="etq-seta">
+            <path d="M312 82 h34 v-18 l34 31 -34 31 v-18 h-34 z" fill="#2ee06f" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+          <g class="etq-online">
+            <rect x="392" y="18" width="280" height="154" rx="20" fill="#0a7d2c" stroke="#000" stroke-width="5"/>
+            <text x="532" y="58" text-anchor="middle" font-family="{fonte_svg}" font-size="22" font-weight="900" fill="#ffffff">{online_rotulo}</text>
+            <text x="532" y="118" text-anchor="middle" font-family="{fonte_svg}" font-size="50" font-weight="900" fill="#ffe600">{preco_online}</text>
+            <text x="532" y="154" text-anchor="middle" font-family="{fonte_svg}" font-size="23" font-weight="900" fill="#ffffff">{vantagem}</text>
+          </g>
+        </svg>"""
 
 
 def card(a):
@@ -224,6 +297,7 @@ def card(a):
                  f'{html.escape(a["botao"])}</span>') if a["botao"] else ""
     sub = "online, visto em 12/12/2026 — pode mudar" if a["url"] else "no supermercado, 12/12/2026"
     return f"""      <article class="achado-card">
+        {etiqueta_svg(a)}
         {imagem}
         <span class="achado-nome">{nome}</span>
         <span class="achado-preco">{html.escape(a["preco"])}<small>{sub}</small></span>
