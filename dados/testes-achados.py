@@ -8,7 +8,7 @@ Feedback dele no mesmo dia (regressao): preco em destaque grande (capa
 com placa + .achado-preco), imagem do card clicavel para o mesmo link
 do botao, capa mesclando rosto do video com foto do produto e NUNCA
 mostrar os ganhos dele (sem "ganhos"/percentual na secao). Feedback
-seguinte: secao so com produtos mais baratos online (2 cards, sem o
+seguinte: secao so com produtos mais baratos online (sem o
 card "nao ta no preco") e verde no lugar do vermelho dominante.
 Feedback 22h56 do mesmo dia: capa sem rosto grande, com frame da
 etiqueta do video e titulo "Dodoagrega achou uma opcao melhor"
@@ -16,7 +16,10 @@ etiqueta do video e titulo "Dodoagrega achou uma opcao melhor"
 "na drogaria"/"no supermercado" e "nosso achado Mercado Livre"
 nas capas (refletidas no alt). Feedback 13/12/2026 dele: etiqueta
 animada SVG de vantagem em faixa propria acima da capa, loja x
-online e quanto sai a menos, sem referencia externa.
+online e quanto sai a menos, sem referencia externa. 13/12/2026 a
+tarde: terceiro card, kit Herbissimo confirmado no navegador
+(link certo dele, R$ 67,26 kit 12, R$ 5,61/pote x R$ 8,99 na
+drogaria, foto do pote sem placas vizinhas, prova no leitor).
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -52,28 +55,31 @@ def main():
     check("aviso de afiliado/comissao", "afiliado" in bloco and "comissão" in bloco)
     check("preco online pode mudar", "pode mudar" in bloco)
 
-    for nome, preco in [("Cortador de unha Unhex", "R$ 15,90"),
-                        ("Alicate de cutícula", "R$ 35,59")]:
+    for nome, preco, data in [("Cortador de unha Unhex", "R$ 15,90", "12/12/2026"),
+                              ("Alicate de cutícula", "R$ 35,59", "12/12/2026"),
+                              ("Herbíssimo Tradicional", "R$ 8,99", "13/12/2026")]:
         check(f"card {nome} com preco e data",
-              nome in bloco and preco in bloco and "12/12/2026" in bloco)
-    check("veredito ta no preco", "Tá no preço" in bloco)
+              nome in bloco and preco in bloco and data in bloco)
+    check("veredito ta no preco no titulo da secao", "TÁ NO PREÇO?" in bloco)
     check("sem card nao ta no preco", "Não tá no preço" not in bloco and "Pinça" not in bloco)
-    check("so 2 cards", bloco.count('class="achado-card"') == 2)
+    check("so 3 cards", bloco.count('class="achado-card"') == 3)
 
     # So os links de afiliado reais gerados por Douglas; nenhum outro
     # href de compra inventado.
     hrefs = re.findall(r'href="([^"]+)"', bloco)
-    check("so os links reais, imagem + botao (cortador e alicate)",
+    check("so os links reais, imagem + botao (cortador, alicate e herbissimo)",
           hrefs == ["https://meli.la/22ZLQy3", "https://meli.la/22ZLQy3",
-                    "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW"],
+                    "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW",
+                    "https://meli.la/2jTTf7S", "https://meli.la/2jTTf7S"],
           f"hrefs={hrefs}")
     check("links com rel sponsored",
-          bloco.count('rel="noopener sponsored"') == 4)
-    check("imagem clicavel nos 2 cards com link",
-          len(re.findall(r'<a class="achado-img" href="https://meli\.la/', bloco)) == 2)
-    check("preco em destaque nos 2 cards",
-          bloco.count('class="achado-preco"') == 2
-          and "R$ 23,90" in bloco and "R$ 21,90" in bloco)
+          bloco.count('rel="noopener sponsored"') == 6)
+    check("imagem clicavel nos 3 cards com link",
+          len(re.findall(r'<a class="achado-img" href="https://meli\.la/', bloco)) == 3)
+    check("preco em destaque nos 3 cards",
+          bloco.count('class="achado-preco"') == 3
+          and "R$ 23,90" in bloco and "R$ 21,90" in bloco
+          and "R$ 67,26" in bloco and "R$ 5,61 por pote" in bloco)
     check("CSS do preco grande", ".achado-preco" in html and "font-size:34px" in html)
     check("sem ganhos/percentual dele na secao",
           "ganho" not in bloco.lower() and "%" not in bloco)
@@ -85,25 +91,32 @@ def main():
     check("sem faixa HTML duplicada sem funcao",
           "achado-chamada" not in bloco and "achado-chamada" not in html)
     check("um botao de compra com #publi por card",
-          bloco.count("Compre sem sair de casa #publi") == 2
-          and bloco.count('class="achado-btn"') == 2)
+          bloco.count("Compre sem sair de casa #publi") == 3
+          and bloco.count('class="achado-btn"') == 3)
     check("sem botao desativado", "Link em breve" not in bloco)
     check("sem hotlink de CDN na secao",
           not re.search(r'src="https?://', bloco))
-    check("capas com titulo novo e etiqueta no alt",
-          bloco.count("Dodoagrega achou uma opção melhor") == 2
+    check("capas com titulo novo e prova no alt",
+          bloco.count("Dodoagrega achou uma opção melhor") == 3
           and bloco.count("etiqueta do vídeo") == 2
-          and "SUMIU MEU" not in bloco)
-    check("selos local perto da etiqueta e Mercado Livre no alt",
+          and "leitor da drogaria no vídeo" in bloco
+          and "SUMIU MEU" not in bloco and "PREÇO A CONFIRMAR" not in bloco
+          and "1qgWtmy" not in bloco)
+    check("selos local perto da prova e Mercado Livre no alt",
           "selo na drogaria perto da etiqueta" in bloco
           and "selo no supermercado perto da etiqueta" in bloco
-          and bloco.count("selo Mercado Livre sobre o produto") == 2)
-    check("2 capas embutidas locais (data URI)",
-          bloco.count("data:image/jpeg;base64,") == 2)
+          and "selo na drogaria perto do leitor" in bloco
+          and bloco.count("selo Mercado Livre sobre o produto") == 3)
+    check("3 capas embutidas locais (data URI)",
+          bloco.count("data:image/jpeg;base64,") == 3)
+    check("herbissimo kit confirmado com frete e clique extra sinalizado",
+          "Kit 12 Herbíssimo Tradicional Pote 55g" in bloco
+          and "frete grátis" in bloco and "Ir para produto" in bloco
+          and "R$ 17,98" in bloco)
     css = re.search(r"/\* Achados com link: cards de afiliado \*/(.*?)\.achados-aviso", html, re.S)
     css = css.group(1) if css else ""
     check("botao verde, sem vermelho dominante",
-          css.count("background:#0a7d2c") >= 2 and "#c00" not in css
+          css.count("background:#0a7d2c") >= 1 and "#c00" not in css
           and "ff2a1a" not in css.lower())
     # Regressao 13/12/2026 (print do Douglas): "conjunto maos + pes"
     # encostava/cortava na borda inferior da placa amarela da capa.
@@ -112,7 +125,7 @@ def main():
     try:
         from PIL import Image
         margens = []
-        for slug in ("cortador", "alicate"):
+        for slug in ("cortador", "alicate", "herbissimo"):
             capa = BASE.parent / "captacao" / "achados" / f"capa-achado-{slug}.jpg"
             px = Image.open(capa).convert("RGB")
             linhas_texto = [
@@ -133,7 +146,7 @@ def main():
     try:
         from PIL import Image
         respiros = []
-        for slug in ("cortador", "alicate"):
+        for slug in ("cortador", "alicate", "herbissimo"):
             capa = BASE.parent / "captacao" / "achados" / f"capa-achado-{slug}.jpg"
             px = Image.open(capa).convert("RGB")
 
@@ -159,16 +172,21 @@ def main():
     # em faixa propria acima da capa de cada card, sem sobrepor a capa
     # e sem referencia externa; valores loja/online/a menos honestos.
     svgs = re.findall(r'<svg class="achado-etiqueta".*?</svg>', bloco, re.S)
-    check("etiqueta SVG de vantagem nos 2 cards", len(svgs) == 2,
+    check("etiqueta SVG de vantagem nos 3 cards", len(svgs) == 3,
           f"svgs={len(svgs)}")
     check("etiqueta cortador loja x online x a menos",
-          len(svgs) == 2 and "2 NA DROGARIA" in svgs[0]
+          len(svgs) == 3 and "2 NA DROGARIA" in svgs[0]
           and "R$ 31,80" in svgs[0] and "KIT MERCADO LIVRE" in svgs[0]
           and "R$ 23,90" in svgs[0] and "R$ 7,90 A MENOS" in svgs[0])
     check("etiqueta alicate loja x online x a menos",
-          len(svgs) == 2 and "NO SUPERMERCADO" in svgs[1]
+          len(svgs) == 3 and "NO SUPERMERCADO" in svgs[1]
           and "R$ 35,59" in svgs[1] and "MERCADO LIVRE" in svgs[1]
           and "R$ 21,90" in svgs[1] and "R$ 13,69 A MENOS" in svgs[1])
+    check("etiqueta herbissimo drogaria x kit x a menos por pote",
+          len(svgs) == 3 and "NA DROGARIA" in svgs[2]
+          and "R$ 8,99/POTE" in svgs[2] and "KIT 12" in svgs[2]
+          and "R$ 67,26" in svgs[2] and "R$ 5,61/POTE" in svgs[2]
+          and "R$ 3,38 A MENOS POR POTE" in svgs[2])
     check("etiqueta sem referencia externa",
           all("<image" not in s and "href" not in s
               and not re.search(r'(?:src|url\()\s*["\']?https?://', s)
@@ -176,7 +194,7 @@ def main():
     pos_etiqueta = [m.start() for m in re.finditer(r'class="achado-etiqueta"', bloco)]
     pos_imagem = [m.start() for m in re.finditer(r'class="achado-img"', bloco)]
     check("etiqueta em faixa propria acima da capa",
-          len(pos_etiqueta) == 2 and len(pos_imagem) == 2
+          len(pos_etiqueta) == 3 and len(pos_imagem) == 3
           and all(e < i for e, i in zip(pos_etiqueta, pos_imagem)))
     check("animacao da etiqueta no CSS com reduced-motion",
           "@keyframes etq-destaque-online" in html

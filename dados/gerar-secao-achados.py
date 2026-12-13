@@ -20,7 +20,10 @@ o preco da etiqueta nem o produto. Feedback 13/12/2026 dele: etiqueta
 animada em SVG unico (camadas em <g>, texto editavel em <text>, sem
 imagem externa) em faixa propria acima da capa, mostrando a vantagem
 de comprar online (loja x Mercado Livre, quanto sai a menos), sem
-sobrepor titulo/etiqueta/produto/placa de preco.
+sobrepor titulo/etiqueta/produto/placa de preco. 13/12/2026 a tarde:
+kit Herbissimo confirmado no navegador (link certo gerado por ele,
+preco total do kit e valor por pote na etiqueta, foto do pote do
+video sem placas vizinhas, prova no leitor da drogaria).
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -81,6 +84,21 @@ ACHADOS = [
      "online": "Online: Alicate para Cutículas Mundial 522 Classic Profissional, R$ 21,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
      "etiqueta": ("NO SUPERMERCADO", "R$ 35,59", "MERCADO LIVRE", "R$ 13,69 A MENOS"),
      "url": "https://meli.la/2ZSY3KW", "botao": "Compre sem sair de casa #publi"},
+    {"slug": "herbissimo", "nome": "Herbíssimo Tradicional — kit com 12",
+     "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
+                ("OPÇÃO MELHOR", "#ffe600")],
+     "frame": "frame-leitor-herbissimo.jpg", "frame_recorte": (0, 150, 720, 830),
+     "tag_local": "NA DROGARIA", "prova": "leitor da drogaria no vídeo",
+     "prova_curta": "o leitor",
+     "preco": "R$ 67,26", "preco_sub": "kit 12 · R$ 5,61 por pote",
+     "print": None, "produto": "produto-herbissimo.jpg",
+     "recorte": (0, 0, 780, 690), "data": "13/12/2026",
+     "visto": "Na drogaria paguei R$ 8,99 em um pote (13/12/2026). Levei dois: R$ 17,98.",
+     "veredito": "Tá no preço", "ok": True,
+     "online": "Online: Kit 12 Herbíssimo Tradicional Pote 55g, R$ 67,26 no Mercado Livre, frete grátis (visto em 13/12/2026; o preço pode mudar). Sai R$ 5,61 por pote. O link abre meu perfil com o kit em destaque; toque em Ir para produto.",
+     "etiqueta": ("NA DROGARIA", "R$ 8,99/POTE", "KIT 12 · R$ 67,26",
+                  "R$ 3,38 A MENOS POR POTE", "R$ 5,61/POTE"),
+     "url": "https://meli.la/2jTTf7S", "botao": "Compre sem sair de casa #publi"},
 ]
 
 CSS = """/* Achados com link: cards de afiliado */
@@ -172,8 +190,9 @@ def capa(a):
     draw.rounded_rectangle([14, img_y, 314, img_y + img_h], 28,
                            outline=(255, 230, 0), width=5)
 
-    if a["print"]:
-        prod = Image.open(USER_FILES / a["print"]).convert("RGB")
+    if a.get("produto") or a["print"]:
+        prod = Image.open(CAPAS_DIR / a["produto"]).convert("RGB") if a.get("produto") \
+            else Image.open(USER_FILES / a["print"]).convert("RGB")
         prod = prod.crop(a["recorte"])
         prod.thumbnail((238, img_h))
         px, py = W - prod.width - 14, img_y + img_h - prod.height
@@ -249,27 +268,33 @@ def etiqueta_svg(a):
     Valores honestos de 12/12/2026; preco online pode mudar (texto
     do card). Fica acima da capa, sem sobrepor nada dela.
     """
+    etq = a["etiqueta"]
     loja_rotulo, loja_preco, online_rotulo, vantagem = (
-        html.escape(v) for v in a["etiqueta"])
-    preco_online = html.escape(a["preco"])
-    rotulo = html.escape(f"{a['etiqueta'][0].capitalize()} {a['etiqueta'][1]}. "
-                         f"{a['etiqueta'][2].capitalize()} {a['preco']}, "
-                         f"{a['etiqueta'][3].lower()}.")
+        html.escape(v) for v in etq[:4])
+    preco_online = html.escape(etq[4] if len(etq) > 4 else a["preco"])
+    rotulo = html.escape(f"{etq[0].capitalize()} {etq[1]}. "
+                         f"{etq[2].capitalize()} {etq[4] if len(etq) > 4 else a['preco']}, "
+                         f"{etq[3].lower()}.")
+    # Texto longo (valor por pote) encolhe para caber com margem.
+    fs_loja = 50 if len(etq[1]) <= 9 else 34
+    fs_online = 50 if len(preco_online) <= 9 else 34
+    fs_rotulo_online = 22 if len(etq[2]) <= 17 else 19
+    fs_vantagem = 23 if len(etq[3]) <= 16 else 16
     fonte_svg = "Arial, Helvetica, sans-serif"
     return f"""<svg class="achado-etiqueta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" role="img" aria-label="{rotulo}">
           <g class="etq-loja">
             <rect x="8" y="18" width="292" height="154" rx="20" fill="#1c1c1c" stroke="#ffd400" stroke-width="5"/>
             <text x="154" y="66" text-anchor="middle" font-family="{fonte_svg}" font-size="24" font-weight="900" fill="#ffd400">{loja_rotulo}</text>
-            <text x="154" y="128" text-anchor="middle" font-family="{fonte_svg}" font-size="50" font-weight="900" fill="#ffffff">{loja_preco}</text>
+            <text x="154" y="128" text-anchor="middle" font-family="{fonte_svg}" font-size="{fs_loja}" font-weight="900" fill="#ffffff">{loja_preco}</text>
           </g>
           <g class="etq-seta">
             <path d="M312 82 h34 v-18 l34 31 -34 31 v-18 h-34 z" fill="#2ee06f" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
           </g>
           <g class="etq-online">
             <rect x="392" y="18" width="280" height="154" rx="20" fill="#0a7d2c" stroke="#000" stroke-width="5"/>
-            <text x="532" y="58" text-anchor="middle" font-family="{fonte_svg}" font-size="22" font-weight="900" fill="#ffffff">{online_rotulo}</text>
-            <text x="532" y="118" text-anchor="middle" font-family="{fonte_svg}" font-size="50" font-weight="900" fill="#ffe600">{preco_online}</text>
-            <text x="532" y="154" text-anchor="middle" font-family="{fonte_svg}" font-size="23" font-weight="900" fill="#ffffff">{vantagem}</text>
+            <text x="532" y="58" text-anchor="middle" font-family="{fonte_svg}" font-size="{fs_rotulo_online}" font-weight="900" fill="#ffffff">{online_rotulo}</text>
+            <text x="532" y="118" text-anchor="middle" font-family="{fonte_svg}" font-size="{fs_online}" font-weight="900" fill="#ffe600">{preco_online}</text>
+            <text x="532" y="154" text-anchor="middle" font-family="{fonte_svg}" font-size="{fs_vantagem}" font-weight="900" fill="#ffffff">{vantagem}</text>
           </g>
         </svg>"""
 
@@ -280,8 +305,8 @@ def card(a):
     # "DODOAGREGA..." (13/12/2026). Veredito fica no titulo da secao.
     img = capa(a)
     alt = html.escape(f"Dodoagrega achou uma opção melhor: {a['nome']} por "
-                      f"{a['preco']} online, etiqueta do vídeo ao lado, "
-                      f"selo {a['tag_local'].lower()} perto da etiqueta e selo Mercado Livre sobre o produto")
+                      f"{a['preco']} online, {a.get('prova', 'etiqueta do vídeo')} ao lado, "
+                      f"selo {a['tag_local'].lower()} perto d{a.get('prova_curta', 'a etiqueta')} e selo Mercado Livre sobre o produto")
     miolo = (f'<img src="{img}" alt="{alt}" loading="lazy" width="{LARGURA}" '
              f'height="{ALTURA}">')
     if a["url"]:
@@ -293,7 +318,8 @@ def card(a):
         imagem = f'<span class="achado-img">{miolo}</span>'
         botao = (f'<span class="achado-btn off" aria-disabled="true">'
                  f'{html.escape(a["botao"])}</span>') if a["botao"] else ""
-    sub = "online, visto em 12/12/2026 — pode mudar" if a["url"] else "no supermercado, 12/12/2026"
+    data = a.get("data", "12/12/2026")
+    sub = f"online, visto em {data} — pode mudar" if a["url"] else f"no supermercado, {data}"
     return f"""      <article class="achado-card">
         {etiqueta_svg(a)}
         {imagem}
