@@ -121,6 +121,22 @@ def main():
           and "cdninstagram" not in html)
     check("capas com alt text", html.count('alt="Capa do Reel') == 4)
 
+    # Regressão 13/12/2026: no celular (~390px) a página estourava a
+    # largura — .hero h1 fixo em 3.7rem no @media de css/teste.css não
+    # cabia "DODOAGREGAVALOR" e .nav-links não quebrava (menu cortado,
+    # rolagem horizontal). O bloco MOBILE-FIX no <style> da página
+    # (depois do CSS externo) precisa continuar presente.
+    check("mobile: bloco MOBILE-FIX presente", "MOBILE-FIX:INICIO" in html)
+    check("mobile: título hero com clamp responsivo",
+          ".hero h1 { font-size:clamp(2.3rem,10.5vw,6rem)" in html)
+    check("mobile: menu quebra de linha",
+          ".nav-links { flex-wrap:wrap" in html)
+    check("mobile: sem rolagem horizontal",
+          "overflow-x:clip" in html)
+    check("mobile: grades não forçam largura mínima maior que a tela",
+          "minmax(min(160px,100%),1fr)" in html
+          and "minmax(min(220px,100%),1fr)" in html)
+
     print()
     if fails:
         print(f"{len(fails)} teste(s) falhou(ram): {fails}")
