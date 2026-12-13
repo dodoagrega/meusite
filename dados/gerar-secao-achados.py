@@ -23,7 +23,10 @@ de comprar online (loja x Mercado Livre, quanto sai a menos), sem
 sobrepor titulo/etiqueta/produto/placa de preco. 13/12/2026 a tarde:
 kit Herbissimo confirmado no navegador (link certo gerado por ele,
 preco total do kit e valor por pote na etiqueta, foto do pote do
-video sem placas vizinhas, prova no leitor da drogaria).
+video sem placas vizinhas, prova no leitor da drogaria). Feedback
+13/12/2026 a tarde: na miniatura nao ficava claro o preco da unidade
+dos dois lados; placa da capa virou comparativa dividida, unidade
+grande na loja e no Mercado Livre, detalhe do kit/conjunto menor.
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -64,6 +67,8 @@ ACHADOS = [
      "frame": "frame-etiqueta-cortador.jpg", "frame_recorte": (110, 0, 720, 610),
      "tag_local": "NA DROGARIA",
      "preco": "R$ 23,90", "preco_sub": "conjunto mãos + pés",
+     "capa_loja": ("NA DROGARIA", "R$ 15,90", "cada um"),
+     "capa_online": ("MERCADO LIVRE", "R$ 23,90", "conjunto mãos + pés"),
      "print": "4AC85740-C137-4D03-B7A4-F331FCC91594-photo-42298BEE-9EDD-49F2-B583-A7F55B792E2A.jpg",
      "recorte": (8, 28, 592, 572),
      "visto": "Na drogaria paguei R$ 15,90 em um (12/12/2026). Levei dois.",
@@ -77,6 +82,8 @@ ACHADOS = [
      "frame": "frame-etiqueta-alicate.jpg", "frame_recorte": (50, 400, 710, 1060),
      "tag_local": "NO SUPERMERCADO",
      "preco": "R$ 21,90", "preco_sub": "no mercado: R$ 35,59",
+     "capa_loja": ("NO SUPERMERCADO", "R$ 35,59", "cada um"),
+     "capa_online": ("MERCADO LIVRE", "R$ 21,90", "cada um"),
      "print": "14B7C3A0-4320-40AB-886C-144603E8C2BB-photo-4F57933E-EEDF-41CE-AA78-D5111DC642F8.jpg",
      "recorte": (345, 0, 838, 1012),
      "visto": "No supermercado estava R$ 35,59 (12/12/2026).",
@@ -91,6 +98,8 @@ ACHADOS = [
      "tag_local": "NA DROGARIA", "prova": "leitor da drogaria no vídeo",
      "prova_curta": "o leitor",
      "preco": "R$ 67,26", "preco_sub": "kit 12 · R$ 5,61 por pote",
+     "capa_loja": ("NA DROGARIA", "R$ 8,99", "por pote"),
+     "capa_online": ("MERCADO LIVRE", "R$ 5,61", "por pote · kit R$ 67,26"),
      "print": None, "produto": "produto-herbissimo.jpg",
      "recorte": (0, 0, 780, 690), "data": "13/12/2026",
      "visto": "Na drogaria paguei R$ 8,99 em um pote (13/12/2026). Levei dois: R$ 17,98.",
@@ -227,29 +236,44 @@ def capa(a):
         draw.text((W // 2, H - 236), "COMPRE SEM SAIR DE CASA", font=f_ch,
                   fill=(255, 255, 255), anchor="ma")
 
-    # Placa de preco grande embaixo (o gatilho do clique).
+    # Placa comparativa embaixo (o gatilho do clique).
     # Regressao 13/12/2026 (print do Douglas): o preco_sub encostava na
-    # borda inferior da placa e cortava a leitura. Preco + sub agora sao
-    # um bloco centrado pela caixa real do texto, com margem em cima e
-    # embaixo dentro da placa.
+    # borda inferior da placa e cortava a leitura.
+    # Regressao 13/12/2026 a tarde (capa do Herbissimo): na miniatura
+    # nao ficava claro o preco da UNIDADE dos dois lados -- o da
+    # drogaria so aparecia pequeno no leitor e o do Mercado Livre
+    # miudo embaixo do total do kit. Placa dividida em duas caixas,
+    # preco da unidade grande e com contraste forte dos dois lados
+    # (loja a esquerda, online a direita, na mesma ordem das fotos),
+    # detalhe do kit/conjunto menor embaixo do preco online.
     placa_y, placa_fim = H - 178, H - 22
-    cor_placa = (255, 230, 0)
-    cor_texto = (17, 17, 17)
-    draw.rounded_rectangle([22, placa_y, W - 22, placa_fim], 30,
-                           fill=cor_placa, outline=(0, 0, 0), width=6)
-    f_preco = texto_ajustado(draw, a["preco"], W - 90, 80)
-    f_sub = texto_ajustado(draw, a["preco_sub"], W - 110, 27)
-    caixa_preco = draw.textbbox((0, 0), a["preco"], font=f_preco, anchor="ma")
-    caixa_sub = draw.textbbox((0, 0), a["preco_sub"], font=f_sub, anchor="ma")
-    alt_preco = caixa_preco[3] - caixa_preco[1]
-    alt_sub = caixa_sub[3] - caixa_sub[1]
-    respiro = 4
-    bloco_alt = alt_preco + respiro + alt_sub
-    topo = placa_y + (placa_fim - placa_y - bloco_alt) // 2
-    draw.text((W // 2, topo - caixa_preco[1]), a["preco"], font=f_preco,
-              fill=cor_texto, anchor="ma")
-    draw.text((W // 2, topo + alt_preco + respiro - caixa_sub[1]),
-              a["preco_sub"], font=f_sub, fill=cor_texto, anchor="ma")
+    caixas = [
+        (22, a["capa_loja"], (17, 17, 17), (255, 230, 0),
+         (255, 255, 255), (255, 255, 255)),
+        (286, a["capa_online"], (10, 125, 44), (255, 255, 255),
+         (255, 230, 0), (255, 255, 255)),
+    ]
+    for x0, (rotulo, preco_un, detalhe), fundo_c, cor_rot, cor_preco, cor_det in caixas:
+        x1 = x0 + 252
+        draw.rounded_rectangle([x0, placa_y, x1, placa_fim], 26,
+                               fill=fundo_c, outline=(0, 0, 0), width=6)
+        cx = (x0 + x1) // 2
+        f_rot = texto_ajustado(draw, rotulo, 228, 21)
+        f_preco = texto_ajustado(draw, preco_un, 228, 54)
+        f_det = texto_ajustado(draw, detalhe, 228, 22)
+        linhas = [(rotulo, f_rot, cor_rot), (preco_un, f_preco, cor_preco),
+                  (detalhe, f_det, cor_det)]
+        caixas_txt = [draw.textbbox((0, 0), t, font=f, anchor="ma")
+                      for t, f, _ in linhas]
+        alturas = [c[3] - c[1] for c in caixas_txt]
+        respiros = [2, 4]
+        bloco_alt = sum(alturas) + sum(respiros)
+        topo = placa_y + (placa_fim - placa_y - bloco_alt) // 2
+        y_txt = topo
+        for (texto_l, f_l, cor_l), caixa_l, alt_l in zip(linhas, caixas_txt, alturas):
+            draw.text((cx, y_txt - caixa_l[1]), texto_l, font=f_l,
+                      fill=cor_l, anchor="ma")
+            y_txt += alt_l + (respiros.pop(0) if respiros else 0)
 
     CAPAS_DIR.mkdir(parents=True, exist_ok=True)
     im.save(CAPAS_DIR / f"capa-achado-{a['slug']}.jpg", "JPEG", quality=88)
@@ -304,8 +328,10 @@ def card(a):
     # Sem selo "Ta no preco" sobreposto a capa: tampava o titulo
     # "DODOAGREGA..." (13/12/2026). Veredito fica no titulo da secao.
     img = capa(a)
-    alt = html.escape(f"Dodoagrega achou uma opção melhor: {a['nome']} por "
-                      f"{a['preco']} online, {a.get('prova', 'etiqueta do vídeo')} ao lado, "
+    alt = html.escape(f"Dodoagrega achou uma opção melhor: {a['nome']}, "
+                      f"{a['capa_loja'][0].lower()} {a['capa_loja'][1]} {a['capa_loja'][2]}, "
+                      f"Mercado Livre {a['capa_online'][1]} {a['capa_online'][2]}, "
+                      f"{a.get('prova', 'etiqueta do vídeo')} ao lado, "
                       f"selo {a['tag_local'].lower()} perto d{a.get('prova_curta', 'a etiqueta')} e selo Mercado Livre sobre o produto")
     miolo = (f'<img src="{img}" alt="{alt}" loading="lazy" width="{LARGURA}" '
              f'height="{ALTURA}">')

@@ -20,6 +20,8 @@ online e quanto sai a menos, sem referencia externa. 13/12/2026 a
 tarde: terceiro card, kit Herbissimo confirmado no navegador
 (link certo dele, R$ 67,26 kit 12, R$ 5,61/pote x R$ 8,99 na
 drogaria, foto do pote sem placas vizinhas, prova no leitor).
+Feedback 13/12/2026 a tarde: preco da unidade claro dos dois lados
+na miniatura (placa comparativa dividida loja x Mercado Livre).
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -119,25 +121,41 @@ def main():
           css.count("background:#0a7d2c") >= 1 and "#c00" not in css
           and "ff2a1a" not in css.lower())
     # Regressao 13/12/2026 (print do Douglas): "conjunto maos + pes"
-    # encostava/cortava na borda inferior da placa amarela da capa.
-    # O texto da placa precisa terminar com margem antes da borda
-    # (placa: y 569..725 na capa 560x747; borda inferior em 720..725).
+    # encostava/cortava na borda inferior da placa da capa. O texto da
+    # placa comparativa (caixas y 569..725 na capa 560x747) precisa
+    # terminar com margem antes da borda inferior (719).
     try:
         from PIL import Image
         margens = []
+        caixas_ok = []
         for slug in ("cortador", "alicate", "herbissimo"):
             capa = BASE.parent / "captacao" / "achados" / f"capa-achado-{slug}.jpg"
             px = Image.open(capa).convert("RGB")
             linhas_texto = [
-                y for y in range(580, 720)
-                if sum(1 for x in range(60, 500)
-                       if sum(px.getpixel((x, y))) < 150) > 5]
-            margens.append(720 - max(linhas_texto) if linhas_texto else 0)
+                y for y in range(580, 716)
+                if sum(1 for x in range(40, 521)
+                       if sum(px.getpixel((x, y))) > 450) > 5]
+            margens.append(719 - max(linhas_texto) if linhas_texto else 0)
+            esq, dir_ = px.getpixel((40, 590)), px.getpixel((520, 590))
+            caixas_ok.append(sum(esq) < 120
+                             and dir_[1] > 90 and dir_[1] > dir_[0] + 60)
         check("texto da placa com margem da borda inferior",
               all(m >= 14 for m in margens), f"margens={margens}px")
+        # Regressao 13/12/2026 a tarde (capa do Herbissimo): na
+        # miniatura nao ficava claro o preco da unidade dos dois
+        # lados. Placa dividida: caixa escura da loja a esquerda e
+        # caixa verde do Mercado Livre a direita, unidade grande.
+        check("placa comparativa dividida loja x online nas 3 capas",
+              all(caixas_ok), f"caixas={caixas_ok}")
     except ImportError:
         check("texto da placa com margem da borda inferior", False,
               "Pillow indisponivel para conferir a capa")
+        check("placa comparativa dividida loja x online nas 3 capas", False,
+              "Pillow indisponivel para conferir a capa")
+    check("preco da unidade dos dois lados no alt das capas",
+          "na drogaria R$ 15,90 cada um, Mercado Livre R$ 23,90 conjunto mãos + pés" in bloco
+          and "no supermercado R$ 35,59 cada um, Mercado Livre R$ 21,90 cada um" in bloco
+          and "na drogaria R$ 8,99 por pote, Mercado Livre R$ 5,61 por pote · kit R$ 67,26" in bloco)
     # Regressao 13/12/2026 (print do Douglas): o titulo "OPCAO MELHOR"
     # ficava sobreposto a borda superior do frame da etiqueta. Mede nos
     # pixels: topo do frame = primeira linha com a borda amarela quase
