@@ -68,6 +68,33 @@ a.achado-img:hover img, a.achado-img:focus img { transform:scale(1.04); }
 .hero-reel img { width:100%; height:100%; object-fit:cover; display:block; }
 .reel-badge { position:absolute; top:8px; left:8px; background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; font-size:11px; font-weight:700; padding:3px 7px; border-radius:20px; }
 .hero-reel-hook { position:absolute; left:0; right:0; bottom:0; padding:18px 10px 8px; color:#fff; font-weight:900; font-size:14px; line-height:1.25; background:linear-gradient(transparent,rgba(0,0,0,.82)); }
+
+/* MOBILE-FIX:INICIO (13/12/2026 - pagina estourava a largura no celular:
+   .hero h1 3.7rem fixo no @media 700px de css/teste.css nao cabia
+   "DODOAGREGAVALOR" em ~390px e .nav-links nao quebrava. Regras aqui,
+   depois do css externo, sobrevivem as regeneracoes dos geradores.) */
+*,*::before,*::after { box-sizing:border-box; }
+html,body { max-width:100%; overflow-x:clip; }
+img,svg,iframe,video { max-width:100%; }
+.navbar,.hero,.section,.nav-container { max-width:100%; }
+.nav-container { flex-wrap:wrap; }
+.nav-links { flex-wrap:wrap; justify-content:center; }
+.hero { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+.hero>* { min-width:0; }
+.hero h1 { font-size:clamp(2.3rem,10.5vw,6rem); overflow-wrap:break-word; }
+.hero p,.section-note,.achado-txt { overflow-wrap:break-word; }
+.feature { min-width:min(180px,100%); flex:1 1 160px; }
+.hero-buttons a { max-width:100%; }
+.section-title { max-width:100%; overflow-wrap:break-word; }
+.shorts-grid { grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr)); }
+.achados-grid { grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr)); }
+.long-card { min-width:0; }
+.long-info { min-width:0; overflow-wrap:break-word; }
+@media (max-width:700px) {
+  .nav-links { gap:10px 14px; font-size:.95rem; }
+  .hero h1 { font-size:clamp(2.3rem,10.5vw,3.7rem); }
+}
+/* MOBILE-FIX:FIM */
 </style>
 </head>
 <body id="topo">
