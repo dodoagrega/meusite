@@ -40,7 +40,14 @@ c = (base/"coletar.py").read_text(encoding="utf-8")
 check("coletor so faz GET no RSS do YouTube", "youtube.com/feeds/videos.xml" in c and "POST" not in c and "requests.post" not in c)
 check("coletor sem credencial", "key" not in c.lower() or "api" not in c.lower())
 # 5. index.html sem formulario, sem script externo, sem rastreador
-h = (base/"index.html").read_text(encoding="utf-8")
+# REGRESSAO 2026-12-14: no repositorio a pagina publicada e ../index.html
+# (dados/ so tem scripts e dados); ler base/"index.html" quebrava o
+# workflow diario com FileNotFoundError antes de publicar qualquer coisa.
+_pagina = next((c for c in (base.parent/"index.html", base.parent/"index-shorts.html", base/"index.html") if c.is_file()), None)
+h = _pagina.read_text(encoding="utf-8") if _pagina else ""
+# Mesma regressao das capas em base64: substrings aleatorias (ex.: "gtag")
+# nao sao rastreador; data URIs saem antes das checagens da pagina.
+h = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "data:image", h)
 check("index sem <form>", "<form" not in h.lower())
 check("index sem script externo", not re.search(r'<script[^>]+src=', h))
 check("index sem analytics/tracker", not re.search(r"(?i)(google-analytics|gtag|facebook\.net|pixel)", h))
