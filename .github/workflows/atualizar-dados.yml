@@ -1,0 +1,49 @@
+# DodoAgregaValor - atualizacao diaria automatica do site de dados
+# Passo 4 (metodo Akita), APROVADO por Douglas em 10/12/2026: o coletor roda
+# sozinho todo dia no GitHub Actions, sem chave de API e sem custo, usando
+# so o RSS oficial do YouTube.
+# Regra de ouro: os testes rodam ANTES de qualquer commit. Se um teste
+# falhar, nada e publicado e o workflow falha para avisar.
+# Destino deste arquivo no repositorio dodoagrega/meusite:
+#   .github/workflows/atualizar-dados.yml
+name: Atualizar dados do canal
+
+on:
+  schedule:
+    # Todo dia as 12:00 UTC = 09:00 em Sao Paulo (-03)
+    - cron: "0 12 * * *"
+  workflow_dispatch: # permite rodar manualmente na aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Coletar videos do RSS oficial
+        working-directory: dados
+        run: python coletar.py
+      - name: Regenerar a pagina com os videos novos
+        working-directory: dados
+        run: python gerar-index-shorts.py --site ../index.html
+      - name: Testes do coletor
+        working-directory: dados
+        run: python testes-coletor.py
+      - name: Testes de seguranca
+        working-directory: dados
+        run: python testes-seguranca.py
+      - name: Testes do site Shorts primeiro
+        working-directory: dados
+        run: python testes-shorts-site.py
+      - name: Publicar se houver video novo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/dados.json dados/dados.csv index.html
+          git diff --cached --quiet || git commit -m "Atualizacao automatica: novos videos do canal"
+          git push
