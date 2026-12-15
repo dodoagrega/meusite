@@ -110,10 +110,10 @@ def main():
     # Hero: capas dos Reels no lugar da imagem central (11/12/2026)
     check("hero sem imagem central antiga", "logocentral" not in html)
     check("hero com grade de Reels", 'class="hero-image hero-reels"' in html)
-    for url in ("instagram.com/reel/DgzmUHdzUWS",
-                "instagram.com/reel/DgzoSpHTu2j",
-                "instagram.com/reel/DgztwORziTe",
-                "instagram.com/reel/Dgz2pneT4TX"):
+    for url in ("instagram.com/reel/Dg-CPHPPXrR",
+                "instagram.com/reel/Dg-B6n5PkLo",
+                "instagram.com/reel/Dg-Bo3uT9KA",
+                "instagram.com/reel/Dg9m9L3ud6F"):
         check(f"hero liga para {url}", url in html)
     # >= 4: hero (4 capas) + secao Achados com imagem local embutida (12/12/2026)
     check("capas embutidas, sem hotlink do CDN do Instagram",
