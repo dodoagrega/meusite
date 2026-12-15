@@ -5,12 +5,56 @@
   "videos": [
     {
       "tipo": "video",
+      "youtube_id": "5A38S8nU8v8",
+      "titulo": "Azeite na prateleira de baixo: tá no preço? #shorts",
+      "data_publicacao": "2026-12-15",
+      "url": "https://www.youtube.com/shorts/5A38S8nU8v8",
+      "thumbnail": "https://i.ytimg.com/vi/5A38S8nU8v8/hqdefault.jpg",
+      "views": 65,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "hMfCuVlFP2E",
+      "titulo": "Retrospectiva DodoAgregaValor: tá no preço? | Melhores momentos",
+      "data_publicacao": "2026-12-14",
+      "url": "https://www.youtube.com/watch?v=hMfCuVlFP2E",
+      "thumbnail": "https://i.ytimg.com/vi/hMfCuVlFP2E/hqdefault.jpg",
+      "views": 8,
+      "categoria": "SUPERMERCADO",
+      "formato": "Vídeo"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "A1gpezIiOuo",
+      "titulo": "Herbíssimo escondidinho na drogaria: tá no preço? #shorts",
+      "data_publicacao": "2026-12-13",
+      "url": "https://www.youtube.com/shorts/A1gpezIiOuo",
+      "thumbnail": "https://i.ytimg.com/vi/A1gpezIiOuo/hqdefault.jpg",
+      "views": 1067,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "zDUgUQzDeeo",
+      "titulo": "Escova interdental na drogaria: tá no preço ou ficou? #shorts",
+      "data_publicacao": "2026-12-13",
+      "url": "https://www.youtube.com/shorts/zDUgUQzDeeo",
+      "thumbnail": "https://i.ytimg.com/vi/zDUgUQzDeeo/hqdefault.jpg",
+      "views": 956,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
       "youtube_id": "YytNPFSZ3Qk",
       "titulo": "Ficou para  próxima",
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/YytNPFSZ3Qk",
       "thumbnail": "https://i.ytimg.com/vi/YytNPFSZ3Qk/hqdefault.jpg",
-      "views": 381,
+      "views": 1193,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -21,7 +65,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/CAWHxN5D2r4",
       "thumbnail": "https://i.ytimg.com/vi/CAWHxN5D2r4/hqdefault.jpg",
-      "views": 78,
+      "views": 285,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -32,7 +76,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/M_Q7A8BmukA",
       "thumbnail": "https://i.ytimg.com/vi/M_Q7A8BmukA/hqdefault.jpg",
-      "views": 1085,
+      "views": 1207,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -43,7 +87,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/sfhMkFIpsv0",
       "thumbnail": "https://i.ytimg.com/vi/sfhMkFIpsv0/hqdefault.jpg",
-      "views": 1051,
+      "views": 1170,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -54,7 +98,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/watch?v=E9poJXnWDac",
       "thumbnail": "https://i.ytimg.com/vi/E9poJXnWDac/hqdefault.jpg",
-      "views": 9,
+      "views": 22,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -65,7 +109,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/ymOx9I-ItsA",
       "thumbnail": "https://i.ytimg.com/vi/ymOx9I-ItsA/hqdefault.jpg",
-      "views": 1252,
+      "views": 1248,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -76,7 +120,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/SnaJGvAi2dM",
       "thumbnail": "https://i.ytimg.com/vi/SnaJGvAi2dM/hqdefault.jpg",
-      "views": 1237,
+      "views": 1246,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -87,7 +131,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/YuzfvAJCEgA",
       "thumbnail": "https://i.ytimg.com/vi/YuzfvAJCEgA/hqdefault.jpg",
-      "views": 695,
+      "views": 844,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -98,7 +142,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/2_UvZFGUPTc",
       "thumbnail": "https://i.ytimg.com/vi/2_UvZFGUPTc/hqdefault.jpg",
-      "views": 1209,
+      "views": 1213,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -109,7 +153,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/h7gwHGPSFt4",
       "thumbnail": "https://i.ytimg.com/vi/h7gwHGPSFt4/hqdefault.jpg",
-      "views": 1137,
+      "views": 1189,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -120,51 +164,7 @@
       "data_publicacao": "2026-12-09",
       "url": "https://www.youtube.com/shorts/hQFFwrsUOKE",
       "thumbnail": "https://i.ytimg.com/vi/hQFFwrsUOKE/hqdefault.jpg",
-      "views": 1282,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "y4On-GVtzwE",
-      "titulo": "Pare de viver só de carne congelada",
-      "data_publicacao": "2026-12-09",
-      "url": "https://www.youtube.com/shorts/y4On-GVtzwE",
-      "thumbnail": "https://i.ytimg.com/vi/y4On-GVtzwE/hqdefault.jpg",
-      "views": 1161,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "MKnQ2oBjbs4",
-      "titulo": "A promoção ficou ainda melhor! 😳 #supermercado",
-      "data_publicacao": "2026-12-09",
-      "url": "https://www.youtube.com/shorts/MKnQ2oBjbs4",
-      "thumbnail": "https://i.ytimg.com/vi/MKnQ2oBjbs4/hqdefault.jpg",
-      "views": 1222,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "hjbkuh7SfQo",
-      "titulo": "Figo a R$ 40 o quilo? Olha essa surpresa na feira!",
-      "data_publicacao": "2026-12-06",
-      "url": "https://www.youtube.com/watch?v=hjbkuh7SfQo",
-      "thumbnail": "https://i.ytimg.com/vi/hjbkuh7SfQo/hqdefault.jpg",
-      "views": 52,
-      "categoria": "FEIRA",
-      "formato": "Vídeo"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "tvktj2yYXFg",
-      "titulo": "Encontrar promoções para o fim de ano!",
-      "data_publicacao": "2026-12-03",
-      "url": "https://www.youtube.com/shorts/tvktj2yYXFg",
-      "thumbnail": "https://i.ytimg.com/vi/tvktj2yYXFg/hqdefault.jpg",
-      "views": 925,
+      "views": 1289,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     }
