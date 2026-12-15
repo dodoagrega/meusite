@@ -26,7 +26,10 @@ Feedback seguinte dele: fotos do Herbissimo trocadas -- um pote na
 prateleira da drogaria (nao a tela do leitor) e kit com 12 no
 Mercado Livre, quantidade visivel na miniatura. Feedback seguinte
 dele: ordem errada -- Achados sempre do mais recente para o mais
-antigo (Herbissimo 13/12 primeiro, depois os de 12/12).
+antigo (Herbissimo 13/12 primeiro, depois os de 12/12). Feedback
+14/12/2026 dele: cortador com duas opcoes do mesmo produto
+(Mercado Livre R$ 23,90 e Shopee R$ 25,99 frete gratis com cupom),
+um botao por marketplace com preco nos dois, ordem preservada.
 Uso: python3 testes-achados.py [caminho-da-pagina]
 Sem argumento, testa a previa local se existir, senao index-shorts.html.
 """
@@ -83,18 +86,20 @@ def main():
     # So os links de afiliado reais gerados por Douglas; nenhum outro
     # href de compra inventado.
     hrefs = re.findall(r'href="([^"]+)"', bloco)
-    check("so os links reais, imagem + botao (herbissimo, cortador e alicate)",
+    check("so os links reais, imagem + botoes (herbissimo, cortador x2 opcoes, alicate)",
           hrefs == ["https://meli.la/2jTTf7S", "https://meli.la/2jTTf7S",
                     "https://meli.la/22ZLQy3", "https://meli.la/22ZLQy3",
+                    "https://s.shopee.com.br/115GCHWUQk",
                     "https://meli.la/2ZSY3KW", "https://meli.la/2ZSY3KW"],
           f"hrefs={hrefs}")
     check("links com rel sponsored",
-          bloco.count('rel="noopener sponsored"') == 6)
+          bloco.count('rel="noopener sponsored"') == 7)
     check("imagem clicavel nos 3 cards com link",
           len(re.findall(r'<a class="achado-img" href="https://meli\.la/', bloco)) == 3)
     check("preco em destaque nos 3 cards",
           bloco.count('class="achado-preco"') == 3
-          and "R$ 23,90" in bloco and "R$ 21,90" in bloco
+          and "R$ 23,90" in bloco and "R$ 25,99" in bloco
+          and "R$ 21,90" in bloco
           and "R$ 67,26" in bloco and "R$ 5,61 por pote" in bloco)
     check("CSS do preco grande", ".achado-preco" in html and "font-size:34px" in html)
     check("sem ganhos/percentual dele na secao",
@@ -106,9 +111,18 @@ def main():
     # botao clicavel por card; a faixa fica so dentro da capa.
     check("sem faixa HTML duplicada sem funcao",
           "achado-chamada" not in bloco and "achado-chamada" not in html)
-    check("um botao de compra com #publi por card",
-          bloco.count("Compre sem sair de casa #publi") == 3
-          and bloco.count('class="achado-btn"') == 3)
+    # Regressao 14/12/2026: cortador com duas opcoes -- um botao por
+    # marketplace, preco claro nos dois, #publi nos dois; os outros
+    # cards seguem com um botao so (sem duplicar faixa sem funcao).
+    check("cortador com um botao por marketplace e preco nos dois",
+          bloco.count("Comprar no Mercado Livre<br>R$ 23,90 #publi") == 1
+          and bloco.count("Comprar na Shopee<br>R$ 25,99 #publi") == 1
+          and bloco.count('class="achado-opcoes"') == 1
+          and "frete grátis com cupom" in bloco
+          and "visto em 14/12/2026" in bloco)
+    check("um botao de compra com #publi por card simples",
+          bloco.count("Compre sem sair de casa #publi") == 2
+          and bloco.count('class="achado-btn"') == 4)
     check("sem botao desativado", "Link em breve" not in bloco)
     check("sem hotlink de CDN na secao",
           not re.search(r'src="https?://', bloco))

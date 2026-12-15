@@ -33,7 +33,11 @@ Mercado Livre (composicao honesta 3x4 do pote do video, selo KIT 12),
 para a miniatura mostrar a quantidade dos dois lados. Feedback seguinte
 dele: a ordem estava errada -- Achados sempre do mais recente para o
 mais antigo (Herbissimo 13/12 primeiro; entre os de 12/12, ordem
-relativa atual preservada).
+relativa atual preservada). Feedback 14/12/2026 dele: o cortador
+ganhou segunda opcao de compra do mesmo produto na Shopee
+(R$ 25,99, frete gratis com cupom, link gerado por ele); card com
+duas opcoes mostra um botao por marketplace, preco claro nos dois,
+sem mudar capa/etiqueta nem a ordem dos cards.
 (faixa/botao/destaques verdes, placa de preco amarela). Cada card ganha capa
 propria: frame da etiqueta no video (captacao/achados/frame-etiqueta-*)
 + produto recortado do print dele (so o
@@ -81,9 +85,15 @@ ACHADOS = [
      "recorte": (8, 28, 592, 572), "data": "12/12/2026",
      "visto": "Na drogaria paguei R$ 15,90 em um (12/12/2026). Levei dois.",
      "veredito": "Tá no preço", "ok": True,
-     "online": "Online: conjunto Unhex For Men, mãos + pés, R$ 23,90 no Mercado Livre (visto em 12/12/2026; o preço pode mudar).",
+     "online": "Online, duas opções do mesmo conjunto mãos + pés: R$ 23,90 no Mercado Livre (visto em 12/12/2026) ou R$ 25,99 na Shopee, frete grátis com cupom (visto em 14/12/2026). O preço pode mudar; escolha onde você já tem conta.",
      "etiqueta": ("2 NA DROGARIA", "R$ 31,80", "KIT MERCADO LIVRE", "R$ 7,90 A MENOS"),
-     "url": "https://meli.la/22ZLQy3", "botao": "Compre sem sair de casa #publi"},
+     "url": "https://meli.la/22ZLQy3", "botao": "Compre sem sair de casa #publi",
+     "opcoes": [
+         {"marketplace": "Mercado Livre", "preco": "R$ 23,90",
+          "url": "https://meli.la/22ZLQy3"},
+         {"marketplace": "Shopee", "preco": "R$ 25,99",
+          "url": "https://s.shopee.com.br/115GCHWUQk"},
+     ]},
     {"slug": "alicate", "nome": "Alicate de cutícula",
      "titulo": [("DODOAGREGA", "#ffe600"), ("ACHOU UMA", "#2ee06f"),
                 ("OPÇÃO MELHOR", "#ffe600")],
@@ -133,6 +143,8 @@ a.achado-img:hover img, a.achado-img:focus img { transform:scale(1.04); }
 .achado-txt { font-size:14px; line-height:1.4; opacity:.85; }
 .achado-btn { display:inline-block; text-align:center; font-weight:900; font-size:16px; padding:12px 14px; border-radius:20px; background:#0a7d2c; color:#fff; text-decoration:none; margin-top:4px; }
 .achado-btn.off { background:transparent; border:1px solid currentColor; color:inherit; opacity:.6; pointer-events:none; }
+.achado-opcoes { display:grid; gap:8px; margin-top:4px; }
+.achado-opcoes .achado-btn { margin-top:0; line-height:1.3; }
 .achado-etiqueta { display:block; width:100%; height:auto; }
 .achado-etiqueta .etq-loja { animation:etq-destaque-loja 4s ease-in-out infinite; }
 .achado-etiqueta .etq-online { transform-origin:515px 95px; animation:etq-destaque-online 4s ease-in-out infinite; }
@@ -382,14 +394,33 @@ def card(a):
     if a["url"]:
         imagem = (f'<a class="achado-img" href="{a["url"]}" target="_blank" '
                   f'rel="noopener sponsored" aria-label="Ver {nome} no Mercado Livre #publi">{miolo}</a>')
-        botao = (f'<a class="achado-btn" href="{a["url"]}" target="_blank" '
-                 f'rel="noopener sponsored">{html.escape(a["botao"])}</a>')
+        if a.get("opcoes"):
+            # Feedback 14/12/2026: mesmo produto em dois marketplaces,
+            # um botao por opcao com preco claro nos dois (sem ganhos).
+            botoes = "\n          ".join(
+                f'<a class="achado-btn" href="{op["url"]}" target="_blank" '
+                f'rel="noopener sponsored">Comprar no {html.escape(op["marketplace"])}'
+                f'<br>{html.escape(op["preco"])} #publi</a>'
+                if op["marketplace"] == "Mercado Livre" else
+                f'<a class="achado-btn" href="{op["url"]}" target="_blank" '
+                f'rel="noopener sponsored">Comprar na {html.escape(op["marketplace"])}'
+                f'<br>{html.escape(op["preco"])} #publi</a>'
+                for op in a["opcoes"])
+            botao = f'<div class="achado-opcoes">\n          {botoes}\n        </div>'
+        else:
+            botao = (f'<a class="achado-btn" href="{a["url"]}" target="_blank" '
+                     f'rel="noopener sponsored">{html.escape(a["botao"])}</a>')
     else:
         imagem = f'<span class="achado-img">{miolo}</span>'
         botao = (f'<span class="achado-btn off" aria-disabled="true">'
                  f'{html.escape(a["botao"])}</span>') if a["botao"] else ""
     data = a.get("data", "12/12/2026")
-    sub = f"online, visto em {data} — pode mudar" if a["url"] else f"no supermercado, {data}"
+    if a.get("opcoes"):
+        sub = "a partir de · duas opções online — pode mudar"
+    elif a["url"]:
+        sub = f"online, visto em {data} — pode mudar"
+    else:
+        sub = f"no supermercado, {data}"
     return f"""      <article class="achado-card">
         {etiqueta_svg(a)}
         {imagem}
