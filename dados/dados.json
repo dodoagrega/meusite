@@ -5,12 +5,45 @@
   "videos": [
     {
       "tipo": "video",
+      "youtube_id": "vZCr7WIYIJ8",
+      "titulo": "Selo de oferta, mas o leitor mostrou outro preço #shorts",
+      "data_publicacao": "2026-12-15",
+      "url": "https://www.youtube.com/shorts/vZCr7WIYIJ8",
+      "thumbnail": "https://i.ytimg.com/vi/vZCr7WIYIJ8/hqdefault.jpg",
+      "views": 947,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "xtxoh8XnlGc",
+      "titulo": "Queijo verde a R$ 334,99 o quilo: tá no preço? #shorts",
+      "data_publicacao": "2026-12-15",
+      "url": "https://www.youtube.com/shorts/xtxoh8XnlGc",
+      "thumbnail": "https://i.ytimg.com/vi/xtxoh8XnlGc/hqdefault.jpg",
+      "views": 941,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "Rt8xi9g1kWk",
+      "titulo": "Iogurte grego de R$ 3,69 por quanto? Tá no preço? #shorts",
+      "data_publicacao": "2026-12-15",
+      "url": "https://www.youtube.com/shorts/Rt8xi9g1kWk",
+      "thumbnail": "https://i.ytimg.com/vi/Rt8xi9g1kWk/hqdefault.jpg",
+      "views": 1141,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
       "youtube_id": "5A38S8nU8v8",
       "titulo": "Azeite na prateleira de baixo: tá no preço? #shorts",
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/5A38S8nU8v8",
       "thumbnail": "https://i.ytimg.com/vi/5A38S8nU8v8/hqdefault.jpg",
-      "views": 65,
+      "views": 990,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -21,7 +54,7 @@
       "data_publicacao": "2026-12-14",
       "url": "https://www.youtube.com/watch?v=hMfCuVlFP2E",
       "thumbnail": "https://i.ytimg.com/vi/hMfCuVlFP2E/hqdefault.jpg",
-      "views": 8,
+      "views": 13,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -43,7 +76,7 @@
       "data_publicacao": "2026-12-13",
       "url": "https://www.youtube.com/shorts/zDUgUQzDeeo",
       "thumbnail": "https://i.ytimg.com/vi/zDUgUQzDeeo/hqdefault.jpg",
-      "views": 956,
+      "views": 1005,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -54,7 +87,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/YytNPFSZ3Qk",
       "thumbnail": "https://i.ytimg.com/vi/YytNPFSZ3Qk/hqdefault.jpg",
-      "views": 1193,
+      "views": 1192,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -65,7 +98,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/CAWHxN5D2r4",
       "thumbnail": "https://i.ytimg.com/vi/CAWHxN5D2r4/hqdefault.jpg",
-      "views": 285,
+      "views": 286,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -87,7 +120,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/sfhMkFIpsv0",
       "thumbnail": "https://i.ytimg.com/vi/sfhMkFIpsv0/hqdefault.jpg",
-      "views": 1170,
+      "views": 1171,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -98,7 +131,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/watch?v=E9poJXnWDac",
       "thumbnail": "https://i.ytimg.com/vi/E9poJXnWDac/hqdefault.jpg",
-      "views": 22,
+      "views": 27,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -120,7 +153,7 @@
       "data_publicacao": "2026-12-10",
       "url": "https://www.youtube.com/shorts/SnaJGvAi2dM",
       "thumbnail": "https://i.ytimg.com/vi/SnaJGvAi2dM/hqdefault.jpg",
-      "views": 1246,
+      "views": 1248,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -132,39 +165,6 @@
       "url": "https://www.youtube.com/shorts/YuzfvAJCEgA",
       "thumbnail": "https://i.ytimg.com/vi/YuzfvAJCEgA/hqdefault.jpg",
       "views": 844,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "2_UvZFGUPTc",
-      "titulo": "Carne moída prático",
-      "data_publicacao": "2026-12-10",
-      "url": "https://www.youtube.com/shorts/2_UvZFGUPTc",
-      "thumbnail": "https://i.ytimg.com/vi/2_UvZFGUPTc/hqdefault.jpg",
-      "views": 1213,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "h7gwHGPSFt4",
-      "titulo": "Promoção na entrada isso é",
-      "data_publicacao": "2026-12-10",
-      "url": "https://www.youtube.com/shorts/h7gwHGPSFt4",
-      "thumbnail": "https://i.ytimg.com/vi/h7gwHGPSFt4/hqdefault.jpg",
-      "views": 1189,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "hQFFwrsUOKE",
-      "titulo": "Virei o pacote e olha o 1º ingrediente",
-      "data_publicacao": "2026-12-09",
-      "url": "https://www.youtube.com/shorts/hQFFwrsUOKE",
-      "thumbnail": "https://i.ytimg.com/vi/hQFFwrsUOKE/hqdefault.jpg",
-      "views": 1289,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     }
