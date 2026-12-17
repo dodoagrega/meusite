@@ -5,12 +5,23 @@
   "videos": [
     {
       "tipo": "video",
+      "youtube_id": "EtrVfeUGLOI",
+      "titulo": "Voltando da academia, passei no mercado e levei coisinhas a mais #shorts",
+      "data_publicacao": "2026-12-16",
+      "url": "https://www.youtube.com/shorts/EtrVfeUGLOI",
+      "thumbnail": "https://i.ytimg.com/vi/EtrVfeUGLOI/hqdefault.jpg",
+      "views": 762,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
       "youtube_id": "vZCr7WIYIJ8",
       "titulo": "Selo de oferta, mas o leitor mostrou outro preço #shorts",
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/vZCr7WIYIJ8",
       "thumbnail": "https://i.ytimg.com/vi/vZCr7WIYIJ8/hqdefault.jpg",
-      "views": 973,
+      "views": 996,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -21,7 +32,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/xtxoh8XnlGc",
       "thumbnail": "https://i.ytimg.com/vi/xtxoh8XnlGc/hqdefault.jpg",
-      "views": 940,
+      "views": 999,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -32,7 +43,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/Rt8xi9g1kWk",
       "thumbnail": "https://i.ytimg.com/vi/Rt8xi9g1kWk/hqdefault.jpg",
-      "views": 1144,
+      "views": 1148,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -43,7 +54,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/5A38S8nU8v8",
       "thumbnail": "https://i.ytimg.com/vi/5A38S8nU8v8/hqdefault.jpg",
-      "views": 992,
+      "views": 1015,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -54,7 +65,7 @@
       "data_publicacao": "2026-12-14",
       "url": "https://www.youtube.com/watch?v=hMfCuVlFP2E",
       "thumbnail": "https://i.ytimg.com/vi/hMfCuVlFP2E/hqdefault.jpg",
-      "views": 13,
+      "views": 14,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -65,7 +76,7 @@
       "data_publicacao": "2026-12-13",
       "url": "https://www.youtube.com/shorts/A1gpezIiOuo",
       "thumbnail": "https://i.ytimg.com/vi/A1gpezIiOuo/hqdefault.jpg",
-      "views": 1073,
+      "views": 1075,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -76,7 +87,7 @@
       "data_publicacao": "2026-12-13",
       "url": "https://www.youtube.com/shorts/zDUgUQzDeeo",
       "thumbnail": "https://i.ytimg.com/vi/zDUgUQzDeeo/hqdefault.jpg",
-      "views": 1005,
+      "views": 1003,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -131,7 +142,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/watch?v=E9poJXnWDac",
       "thumbnail": "https://i.ytimg.com/vi/E9poJXnWDac/hqdefault.jpg",
-      "views": 31,
+      "views": 33,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -154,17 +165,6 @@
       "url": "https://www.youtube.com/shorts/SnaJGvAi2dM",
       "thumbnail": "https://i.ytimg.com/vi/SnaJGvAi2dM/hqdefault.jpg",
       "views": 1248,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "YuzfvAJCEgA",
-      "titulo": "Esse salmão pronto me surpreendeu",
-      "data_publicacao": "2026-12-10",
-      "url": "https://www.youtube.com/shorts/YuzfvAJCEgA",
-      "thumbnail": "https://i.ytimg.com/vi/YuzfvAJCEgA/hqdefault.jpg",
-      "views": 844,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     }
