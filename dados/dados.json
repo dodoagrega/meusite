@@ -5,12 +5,34 @@
   "videos": [
     {
       "tipo": "video",
+      "youtube_id": "wZbLKd_73GY",
+      "titulo": "Churrasquinho 3º tempo já garantido. Vai rolar. #shorts",
+      "data_publicacao": "2026-12-17",
+      "url": "https://www.youtube.com/shorts/wZbLKd_73GY",
+      "thumbnail": "https://i.ytimg.com/vi/wZbLKd_73GY/hqdefault.jpg",
+      "views": 357,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
+      "youtube_id": "dkn97tkHN54",
+      "titulo": "Você paga caro sem perceber? Tá no preço ou não tá? #shorts",
+      "data_publicacao": "2026-12-17",
+      "url": "https://www.youtube.com/shorts/dkn97tkHN54",
+      "thumbnail": "https://i.ytimg.com/vi/dkn97tkHN54/hqdefault.jpg",
+      "views": 78,
+      "categoria": "SUPERMERCADO",
+      "formato": "Short"
+    },
+    {
+      "tipo": "video",
       "youtube_id": "EtrVfeUGLOI",
       "titulo": "Voltando da academia, passei no mercado e levei coisinhas a mais #shorts",
       "data_publicacao": "2026-12-16",
       "url": "https://www.youtube.com/shorts/EtrVfeUGLOI",
       "thumbnail": "https://i.ytimg.com/vi/EtrVfeUGLOI/hqdefault.jpg",
-      "views": 762,
+      "views": 881,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -21,7 +43,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/vZCr7WIYIJ8",
       "thumbnail": "https://i.ytimg.com/vi/vZCr7WIYIJ8/hqdefault.jpg",
-      "views": 996,
+      "views": 998,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -32,7 +54,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/xtxoh8XnlGc",
       "thumbnail": "https://i.ytimg.com/vi/xtxoh8XnlGc/hqdefault.jpg",
-      "views": 999,
+      "views": 1000,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -43,7 +65,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/Rt8xi9g1kWk",
       "thumbnail": "https://i.ytimg.com/vi/Rt8xi9g1kWk/hqdefault.jpg",
-      "views": 1148,
+      "views": 1152,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -54,7 +76,7 @@
       "data_publicacao": "2026-12-15",
       "url": "https://www.youtube.com/shorts/5A38S8nU8v8",
       "thumbnail": "https://i.ytimg.com/vi/5A38S8nU8v8/hqdefault.jpg",
-      "views": 1015,
+      "views": 1020,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -65,7 +87,7 @@
       "data_publicacao": "2026-12-14",
       "url": "https://www.youtube.com/watch?v=hMfCuVlFP2E",
       "thumbnail": "https://i.ytimg.com/vi/hMfCuVlFP2E/hqdefault.jpg",
-      "views": 14,
+      "views": 15,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
     },
@@ -76,7 +98,7 @@
       "data_publicacao": "2026-12-13",
       "url": "https://www.youtube.com/shorts/A1gpezIiOuo",
       "thumbnail": "https://i.ytimg.com/vi/A1gpezIiOuo/hqdefault.jpg",
-      "views": 1075,
+      "views": 1078,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -131,7 +153,7 @@
       "data_publicacao": "2026-12-11",
       "url": "https://www.youtube.com/shorts/sfhMkFIpsv0",
       "thumbnail": "https://i.ytimg.com/vi/sfhMkFIpsv0/hqdefault.jpg",
-      "views": 1171,
+      "views": 1172,
       "categoria": "SUPERMERCADO",
       "formato": "Short"
     },
@@ -145,28 +167,6 @@
       "views": 33,
       "categoria": "SUPERMERCADO",
       "formato": "Vídeo"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "ymOx9I-ItsA",
-      "titulo": "Esse desconto na Nutella importada me surpreendeu mas",
-      "data_publicacao": "2026-12-10",
-      "url": "https://www.youtube.com/shorts/ymOx9I-ItsA",
-      "thumbnail": "https://i.ytimg.com/vi/ymOx9I-ItsA/hqdefault.jpg",
-      "views": 1248,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
-    },
-    {
-      "tipo": "video",
-      "youtube_id": "SnaJGvAi2dM",
-      "titulo": "Doce de figo pronto, vale ?",
-      "data_publicacao": "2026-12-10",
-      "url": "https://www.youtube.com/shorts/SnaJGvAi2dM",
-      "thumbnail": "https://i.ytimg.com/vi/SnaJGvAi2dM/hqdefault.jpg",
-      "views": 1248,
-      "categoria": "SUPERMERCADO",
-      "formato": "Short"
     }
   ],
   "comunidade": [],
